@@ -757,8 +757,12 @@ p  { margin: 0 0 16px; }
   .nav-horizontal { padding-left: 40px; }
   .nav-button { padding: 0 32px; }
 
-  /* el texto vertical solo cabe bien en escritorio */
-  .nav-text-wrap { display: none; }
+  /* Sin la hamburguesa ni el texto vertical, la franja lateral queda
+     vacia: se elimina y el contenido recupera esos 80px. */
+  :root { --nav-w: 0px; }
+  .nav-vertical { display: none; }
+  .nav-line { display: none; }
+  .page-content { border-left: 0; }
 
   .project-grid { gap: 60px; }
   .project-link-content { padding: 32px; }
@@ -766,8 +770,6 @@ p  { margin: 0 0 16px; }
 }
 
 @media (max-width: 767px) {
-  :root { --nav-w: 60px; }
-
   .section-flex { flex-direction: column; align-items: flex-start; }
   .section-line {
     width: 100%;
