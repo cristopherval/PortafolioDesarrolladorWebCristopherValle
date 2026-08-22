@@ -231,6 +231,37 @@ p  { margin: 0 0 16px; }
 .brand .brand-last  { font-weight: 700; }
 .brand .brand-dot   { color: var(--accent-text); font-weight: 700; }
 
+/* Grupo de acciones a la derecha de la barra: idioma + CTA */
+.nav-actions {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+}
+
+.lang-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 0 22px;
+  border: 0;
+  border-left: 1px solid var(--white);
+  background: transparent;
+  color: var(--white);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color .2s, color .2s;
+}
+.lang-button:hover {
+  background-color: var(--dark-gray);
+  color: var(--accent-text);
+}
+.lang-button svg { flex: none; }
+
 .nav-button {
   height: 100%;
   display: flex;
@@ -726,6 +757,9 @@ p  { margin: 0 0 16px; }
   .nav-horizontal { padding-left: 40px; }
   .nav-button { padding: 0 32px; }
 
+  /* el texto vertical solo cabe bien en escritorio */
+  .nav-text-wrap { display: none; }
+
   .project-grid { gap: 60px; }
   .project-link-content { padding: 32px; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -733,8 +767,6 @@ p  { margin: 0 0 16px; }
 
 @media (max-width: 767px) {
   :root { --nav-w: 60px; }
-
-  .nav-text-wrap { display: none; }
 
   .section-flex { flex-direction: column; align-items: flex-start; }
   .section-line {
@@ -764,6 +796,7 @@ p  { margin: 0 0 16px; }
   .container { padding-left: 24px; padding-right: 24px; }
   .nav-horizontal { padding-left: 20px; }
   .nav-button { padding: 0 18px; font-size: 11px; text-align: center; }
+  .lang-button { padding: 0 14px; gap: 6px; font-size: 11px; }
   .brand { font-size: 15px; gap: 8px; }
   .brand-mark { height: 26px; }
 
@@ -781,10 +814,13 @@ p  { margin: 0 0 16px; }
   .footer { padding-top: 56px; }
 }
 
-/* En pantallas muy angostas el logo solo, para que quepa junto al CTA */
+/* En pantallas muy angostas el logo solo, para que quepan las acciones */
 @media (max-width: 419px) {
   .brand-text { display: none; }
-  .nav-button { padding: 0 14px; font-size: 10px; }
+  .nav-button { padding: 0 12px; font-size: 10px; }
+  .lang-button { padding: 0 10px; font-size: 10px; }
+  /* el globo se va: con dos letras basta y libera espacio */
+  .lang-button svg { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

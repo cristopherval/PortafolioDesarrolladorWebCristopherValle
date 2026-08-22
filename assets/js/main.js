@@ -1,12 +1,79 @@
 /* =========================================================
    Cristopher Valle — Portafolio
-   Interacciones: menú, círculo que sigue al mouse, reveals
+   Interacciones: idioma, círculo que sigue al mouse, reveals
    ========================================================= */
 
 (function () {
   'use strict';
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* -------------------------------------------------------
+     0. Idioma (español / inglés)
+
+     Los textos viven en assets/js/i18n.js. El HTML trae el
+     español escrito; este bloque solo lo reemplaza si hace
+     falta, asi que la pagina se lee completa aunque el JS
+     falle o tarde.
+     ------------------------------------------------------- */
+  var STORAGE_KEY = 'cv-lang';
+  var dict = window.I18N || {};
+  var langButton = document.getElementById('langButton');
+
+  function pickInitialLang() {
+    var saved;
+    try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) { /* modo privado */ }
+    if (saved && dict[saved]) return saved;
+    // Sin preferencia guardada: seguimos el idioma del navegador
+    var nav = (navigator.language || 'es').toLowerCase();
+    return nav.indexOf('en') === 0 ? 'en' : 'es';
+  }
+
+  function applyLang(lang) {
+    var t = dict[lang];
+    if (!t) return;
+
+    document.documentElement.lang = t['meta.lang'] || lang;
+
+    if (t['meta.title']) document.title = t['meta.title'];
+
+    var desc = document.querySelector('meta[name="description"]');
+    if (desc && t['meta.description']) desc.setAttribute('content', t['meta.description']);
+
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var v = t[el.getAttribute('data-i18n')];
+      if (v != null) el.innerHTML = v;
+    });
+
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+      var v = t[el.getAttribute('data-i18n-alt')];
+      if (v != null) el.setAttribute('alt', v);
+    });
+
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      var v = t[el.getAttribute('data-i18n-aria')];
+      if (v != null) el.setAttribute('aria-label', v);
+    });
+
+    document.querySelectorAll('[data-i18n-href]').forEach(function (el) {
+      var v = t[el.getAttribute('data-i18n-href')];
+      if (v != null) el.setAttribute('href', v);
+    });
+
+    document.body.dataset.lang = lang;
+  }
+
+  var currentLang = pickInitialLang();
+  if (currentLang !== 'es') applyLang(currentLang);
+  else document.body.dataset.lang = 'es';
+
+  if (langButton) {
+    langButton.addEventListener('click', function () {
+      currentLang = currentLang === 'es' ? 'en' : 'es';
+      applyLang(currentLang);
+      try { localStorage.setItem(STORAGE_KEY, currentLang); } catch (e) { /* modo privado */ }
+    });
+  }
 
   /* -------------------------------------------------------
      1. Menú lateral deslizante

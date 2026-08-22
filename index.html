@@ -30,7 +30,7 @@
        ===================================================== -->
   <nav class="nav-vertical" aria-label="Navegación principal">
     <div class="nav-text-wrap">
-      <p class="nav-text">Hagamos crecer <strong>tu negocio</strong></p>
+      <p class="nav-text" data-i18n="nav.tagline">Hagamos crecer <strong>tu negocio</strong></p>
     </div>
   </nav>
 
@@ -58,6 +58,7 @@
          </div>
 
       2. Descomentar el bloque de abajo (overlay + panel).
+      3. Agregar las claves de traduccion en assets/js/i18n.js.
 
     El CSS (.menu-panel, .nav-link, .hamburger...) y el JS siguen en su
     sitio; el JS ya comprueba que los elementos existan, asi que no falla
@@ -73,32 +74,14 @@
         <span class="nav-link-line"></span>
         <span class="nav-link">Contactame</span>
       </a>
-      <a href="#" class="nav-link-box">
-        <span class="nav-link-line"></span>
-        <span class="nav-link">Sobre mi</span>
-      </a>
       <a href="index.html" class="nav-link-box" aria-current="page">
         <span class="nav-link-line"></span>
         <span class="nav-link is-current">Portafolio</span>
-      </a>
-      <a href="#" class="nav-link-box">
-        <span class="nav-link-line"></span>
-        <span class="nav-link">Testimonios</span>
-      </a>
-      <a href="#" class="nav-link-box">
-        <span class="nav-link-line"></span>
-        <span class="nav-link">Servicios <strong>SEO</strong></span>
-      </a>
-      <a href="#" class="nav-link-box">
-        <span class="nav-link-line"></span>
-        <span class="nav-link">Blog</span>
       </a>
     </div>
 
     <div class="social-list">
       <a href="https://www.instagram.com/vale4_c" class="social-link" target="_blank" rel="noopener">Instagram</a>
-      <a href="#" class="social-link" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/cristopherval" class="social-link" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
   -->
@@ -112,9 +95,24 @@
       <span class="brand-text">
         <span class="brand-first">Cristopher</span><span class="brand-last">Valle</span><span class="brand-dot">.</span>
       </span>
-      <span class="sr-only">Cristopher Valle — inicio</span>
+      <span class="sr-only" data-i18n="brand.aria">Cristopher Valle — inicio</span>
     </a>
-    <a href="#contacto" class="nav-button">Contáctame</a>
+
+    <div class="nav-actions">
+      <!-- Muestra el idioma AL QUE se cambia, no el actual -->
+      <button type="button" class="lang-button" id="langButton"
+              data-i18n-aria="lang.toggleAria" aria-label="Switch to English">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+             stroke-width="1.8" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/>
+        </svg>
+        <span data-i18n="lang.toggle">EN</span>
+      </button>
+
+      <a href="#contacto" class="nav-button" data-i18n="nav.cta">Contáctame</a>
+    </div>
+
     <span class="nav-line" aria-hidden="true"></span>
   </header>
 
@@ -130,12 +128,12 @@
 
           <div class="section-header large-header">
             <div class="section-flex">
-              <h1 class="size-2 no-margin-bottom reveal">
+              <h1 class="size-2 no-margin-bottom reveal" data-i18n="hero.title">
                 <span>Nuestro</span><br><strong>Trabajo</strong>
               </h1>
               <span class="section-line reveal" aria-hidden="true"></span>
               <div class="content-270">
-                <p class="no-margin-bottom reveal">
+                <p class="no-margin-bottom reveal" data-i18n="hero.sub">
                   Conoce mis proyectos pasados, estos son algunos de mis favoritos.
                 </p>
               </div>
@@ -148,6 +146,8 @@
             Para agregar un proyecto: duplica un bloque <li class="project-item">
             y cambia imagen, nombre, categoría, tags y el href.
             Las imágenes viven en assets/img/projects/, a 1200px de ancho.
+            Los textos traducibles llevan data-i18n; sus claves estan en
+            assets/js/i18n.js.
             ===========================================================
           -->
           <ul class="project-grid">
@@ -156,22 +156,24 @@
             <li class="project-item reveal">
               <article class="project-link">
                 <div class="project-media">
-                  <a href="https://fitcore-hn.com" target="_blank" rel="noopener" class="portfolio-link-block" aria-label="Ver el proyecto FitCore HN">
-                    <img src="assets/img/projects/fitcore-hn.jpg" alt="Vista previa del sitio FitCore HN, tienda de suplementos deportivos" class="portfolio-image" loading="lazy" width="1200" height="731">
+                  <a href="https://fitcore-hn.com" target="_blank" rel="noopener" class="portfolio-link-block"
+                     data-i18n-aria="fitcore.aria" aria-label="Ver el proyecto FitCore HN">
+                    <img src="assets/img/projects/fitcore-hn.jpg" class="portfolio-image" loading="lazy" width="1200" height="731"
+                         data-i18n-alt="fitcore.alt" alt="Vista previa del sitio FitCore HN, tienda de suplementos deportivos">
                   </a>
                   <span class="stripe stripe-green" aria-hidden="true"></span>
                   <span class="stripe stripe-black" aria-hidden="true"></span>
-                  <span class="mouse-link" aria-hidden="true"><span class="label-small black-link">Ver proyecto</span></span>
+                  <span class="mouse-link" aria-hidden="true"><span class="label-small black-link" data-i18n="project.view">Ver proyecto</span></span>
                 </div>
                 <div class="project-link-content">
                   <div class="section-header">
                     <h3>FitCore HN</h3>
-                    <p class="label no-margin-bottom">Tienda de suplementos deportivos</p>
+                    <p class="label no-margin-bottom" data-i18n="fitcore.cat">Tienda de suplementos deportivos</p>
                   </div>
                   <div class="project-tags">
-                    <span class="project-tag"><span class="project-tag-text">Diseño web</span></span>
-                    <span class="project-tag"><span class="project-tag-text">Desarrollo web</span></span>
-                    <span class="project-tag"><span class="project-tag-text">E-commerce</span></span>
+                    <span class="project-tag"><span class="project-tag-text" data-i18n="tag.design">Diseño web</span></span>
+                    <span class="project-tag"><span class="project-tag-text" data-i18n="tag.dev">Desarrollo web</span></span>
+                    <span class="project-tag"><span class="project-tag-text" data-i18n="tag.ecommerce">E-commerce</span></span>
                   </div>
                 </div>
               </article>
@@ -181,22 +183,24 @@
             <li class="project-item reveal">
               <article class="project-link">
                 <div class="project-media">
-                  <a href="https://maderasdehonduras.com" target="_blank" rel="noopener" class="portfolio-link-block" aria-label="Ver el proyecto Maderas de Honduras">
-                    <img src="assets/img/projects/maderas-de-honduras.jpg" alt="Vista previa del sitio Maderas de Honduras, aserradero" class="portfolio-image" loading="lazy" width="1200" height="660">
+                  <a href="https://maderasdehonduras.com" target="_blank" rel="noopener" class="portfolio-link-block"
+                     data-i18n-aria="maderas.aria" aria-label="Ver el proyecto Maderas de Honduras">
+                    <img src="assets/img/projects/maderas-de-honduras.jpg" class="portfolio-image" loading="lazy" width="1200" height="660"
+                         data-i18n-alt="maderas.alt" alt="Vista previa del sitio Maderas de Honduras, aserradero">
                   </a>
                   <span class="stripe stripe-green" aria-hidden="true"></span>
                   <span class="stripe stripe-black" aria-hidden="true"></span>
-                  <span class="mouse-link" aria-hidden="true"><span class="label-small black-link">Ver proyecto</span></span>
+                  <span class="mouse-link" aria-hidden="true"><span class="label-small black-link" data-i18n="project.view">Ver proyecto</span></span>
                 </div>
                 <div class="project-link-content">
                   <div class="section-header">
                     <h3>Maderas de Honduras</h3>
-                    <p class="label no-margin-bottom">Aserradero</p>
+                    <p class="label no-margin-bottom" data-i18n="maderas.cat">Aserradero</p>
                   </div>
                   <div class="project-tags">
-                    <span class="project-tag"><span class="project-tag-text">Diseño web</span></span>
-                    <span class="project-tag"><span class="project-tag-text">Desarrollo web</span></span>
-                    <span class="project-tag"><span class="project-tag-text">Catálogo</span></span>
+                    <span class="project-tag"><span class="project-tag-text" data-i18n="tag.design">Diseño web</span></span>
+                    <span class="project-tag"><span class="project-tag-text" data-i18n="tag.dev">Desarrollo web</span></span>
+                    <span class="project-tag"><span class="project-tag-text" data-i18n="tag.catalog">Catálogo</span></span>
                   </div>
                 </div>
               </article>
@@ -206,22 +210,24 @@
             <li class="project-item reveal">
               <article class="project-link">
                 <div class="project-media">
-                  <a href="https://sotosdoggrooming.com" target="_blank" rel="noopener" class="portfolio-link-block" aria-label="Ver el proyecto Soto's Dog Grooming">
-                    <img src="assets/img/projects/sotos-dog-grooming.jpg" alt="Vista previa del sitio Soto's Dog Grooming, peluquería canina en Texas" class="portfolio-image" loading="lazy" width="1200" height="800">
+                  <a href="https://sotosdoggrooming.com" target="_blank" rel="noopener" class="portfolio-link-block"
+                     data-i18n-aria="sotos.aria" aria-label="Ver el proyecto Soto's Dog Grooming">
+                    <img src="assets/img/projects/sotos-dog-grooming.jpg" class="portfolio-image" loading="lazy" width="1200" height="800"
+                         data-i18n-alt="sotos.alt" alt="Vista previa del sitio Soto's Dog Grooming, peluquería canina en Texas">
                   </a>
                   <span class="stripe stripe-green" aria-hidden="true"></span>
                   <span class="stripe stripe-black" aria-hidden="true"></span>
-                  <span class="mouse-link" aria-hidden="true"><span class="label-small black-link">Ver proyecto</span></span>
+                  <span class="mouse-link" aria-hidden="true"><span class="label-small black-link" data-i18n="project.view">Ver proyecto</span></span>
                 </div>
                 <div class="project-link-content">
                   <div class="section-header">
                     <h3>Soto&rsquo;s Dog Grooming</h3>
-                    <p class="label no-margin-bottom">Peluquería canina</p>
+                    <p class="label no-margin-bottom" data-i18n="sotos.cat">Peluquería canina</p>
                   </div>
                   <div class="project-tags">
-                    <span class="project-tag"><span class="project-tag-text">Diseño web</span></span>
-                    <span class="project-tag"><span class="project-tag-text">Desarrollo web</span></span>
-                    <span class="project-tag"><span class="project-tag-text">Reservas</span></span>
+                    <span class="project-tag"><span class="project-tag-text" data-i18n="tag.design">Diseño web</span></span>
+                    <span class="project-tag"><span class="project-tag-text" data-i18n="tag.dev">Desarrollo web</span></span>
+                    <span class="project-tag"><span class="project-tag-text" data-i18n="tag.booking">Reservas</span></span>
                   </div>
                 </div>
               </article>
@@ -231,21 +237,23 @@
             <li class="project-item reveal">
               <article class="project-link">
                 <div class="project-media">
-                  <a href="https://cristopherval.github.io/Portafolio-Gladis-Alondra-Morazan/" target="_blank" rel="noopener" class="portfolio-link-block" aria-label="Ver el proyecto Portafolio Digital de Gladis Morazán">
-                    <img src="assets/img/projects/portafolio-gladis-morazan.jpg" alt="Vista previa del portafolio digital de Gladis Alondra Morazán" class="portfolio-image" loading="lazy" width="1200" height="800">
+                  <a href="https://cristopherval.github.io/Portafolio-Gladis-Alondra-Morazan/" target="_blank" rel="noopener" class="portfolio-link-block"
+                     data-i18n-aria="gladis.aria" aria-label="Ver el proyecto Portafolio Digital de Gladis Morazán">
+                    <img src="assets/img/projects/portafolio-gladis-morazan.jpg" class="portfolio-image" loading="lazy" width="1200" height="800"
+                         data-i18n-alt="gladis.alt" alt="Vista previa del portafolio digital de Gladis Alondra Morazán">
                   </a>
                   <span class="stripe stripe-green" aria-hidden="true"></span>
                   <span class="stripe stripe-black" aria-hidden="true"></span>
-                  <span class="mouse-link" aria-hidden="true"><span class="label-small black-link">Ver proyecto</span></span>
+                  <span class="mouse-link" aria-hidden="true"><span class="label-small black-link" data-i18n="project.view">Ver proyecto</span></span>
                 </div>
                 <div class="project-link-content">
                   <div class="section-header">
-                    <h3>Portafolio Digital</h3>
-                    <p class="label no-margin-bottom">Gladis Morazán — UPNFM</p>
+                    <h3 data-i18n="gladis.name">Portafolio Digital</h3>
+                    <p class="label no-margin-bottom" data-i18n="gladis.cat">Gladis Morazán — UPNFM</p>
                   </div>
                   <div class="project-tags">
-                    <span class="project-tag"><span class="project-tag-text">Diseño web</span></span>
-                    <span class="project-tag"><span class="project-tag-text">Desarrollo web</span></span>
+                    <span class="project-tag"><span class="project-tag-text" data-i18n="tag.design">Diseño web</span></span>
+                    <span class="project-tag"><span class="project-tag-text" data-i18n="tag.dev">Desarrollo web</span></span>
                   </div>
                 </div>
               </article>
@@ -260,18 +268,19 @@
         <div class="container medium-container">
           <div class="cta-flex">
             <div class="cta-text">
-              <h2 class="no-margin-bottom reveal">Tenemos <strong>tu solución</strong></h2>
-              <p class="cta-sub reveal">Escríbenos sin compromiso.</p>
+              <h2 class="no-margin-bottom reveal" data-i18n="cta.title">Tenemos <strong>tu solución</strong></h2>
+              <p class="cta-sub reveal" data-i18n="cta.sub">Escríbenos sin compromiso.</p>
             </div>
 
             <a class="cta-button reveal"
+               data-i18n-href="cta.href"
                href="https://wa.me/50433644559?text=Hola%20Cristopher%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20tus%20servicios."
                target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false">
                 <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.38-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35z"/>
                 <path d="M20.52 3.45A11.87 11.87 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.6 5.95L.06 24l6.3-1.65a11.85 11.85 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.42-8.45zm-8.47 18.3h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88z"/>
               </svg>
-              Escríbenos por WhatsApp
+              <span data-i18n="cta.button">Escríbenos por WhatsApp</span>
             </a>
           </div>
         </div>
@@ -283,31 +292,35 @@
           <div class="footer-grid">
 
             <div>
-              <p class="footer-title">Búsqueda rápida</p>
+              <p class="footer-title" data-i18n="footer.quick">Búsqueda rápida</p>
               <!-- Solo enlaces que llevan a algo real. Al crear Sobre mi,
                    Servicios SEO, Blog y Testimonios, se agregan aqui. -->
               <ul class="footer-links">
-                <li><a href="#portafolio" class="footer-link">Portafolio</a></li>
-                <li><a href="#contacto" class="footer-link">Contacto</a></li>
+                <li><a href="#portafolio" class="footer-link" data-i18n="footer.portfolio">Portafolio</a></li>
+                <li><a href="#contacto" class="footer-link" data-i18n="footer.contact">Contacto</a></li>
               </ul>
             </div>
 
             <div>
-              <p class="footer-title">Contacto</p>
+              <p class="footer-title" data-i18n="footer.contactTitle">Contacto</p>
               <dl class="footer-contact">
                 <div>
                   <dt>WhatsApp</dt>
-                  <dd><a href="https://wa.me/50433644559?text=Quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener">+504 3364-4559</a></dd>
+                  <dd><a data-i18n-href="wa.href" href="https://wa.me/50433644559?text=Quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener">+504 3364-4559</a></dd>
                 </div>
                 <div>
-                  <dt>Ubicación</dt>
-                  <dd>Tegucigalpa, HN</dd>
+                  <dt data-i18n="footer.location">Ubicación</dt>
+                  <dd data-i18n="footer.locationValue">Tegucigalpa y Talanga, HN</dd>
+                </div>
+                <div>
+                  <dt data-i18n="footer.coverage">Cobertura</dt>
+                  <dd data-i18n="footer.coverageValue">Trabajamos de forma remota con toda América.</dd>
                 </div>
               </dl>
             </div>
 
             <div>
-              <p class="footer-title">Sígueme</p>
+              <p class="footer-title" data-i18n="footer.follow">Sígueme</p>
               <div class="social-list" style="padding-top:0">
                 <a href="https://www.instagram.com/vale4_c" class="social-link" target="_blank" rel="noopener">Instagram</a>
               </div>
@@ -316,8 +329,8 @@
           </div>
 
           <div class="footer-bottom">
-            <p style="margin:0">Copyright © <span id="year">2026</span> Cristopher Valle. Todos los derechos reservados.</p>
-            <a href="#">Política de privacidad</a>
+            <p style="margin:0">Copyright © <span id="year">2026</span> Cristopher Valle. <span data-i18n="footer.rights">Todos los derechos reservados.</span></p>
+            <a href="#" data-i18n="footer.privacy">Política de privacidad</a>
           </div>
         </div>
       </footer>
@@ -330,10 +343,12 @@
        El texto del mensaje va en el parámetro ?text= (URL-encoded).
        ===================================================== -->
   <a class="whatsapp-fab"
+     data-i18n-href="wa.href"
      href="https://wa.me/50433644559?text=Quiero%20m%C3%A1s%20informaci%C3%B3n"
      target="_blank" rel="noopener"
+     data-i18n-aria="wa.aria"
      aria-label="Escribir por WhatsApp: quiero más información">
-    <span class="whatsapp-fab-label" aria-hidden="true">Quiero más información</span>
+    <span class="whatsapp-fab-label" aria-hidden="true" data-i18n="wa.label">Quiero más información</span>
     <span class="whatsapp-fab-icon">
       <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true" focusable="false">
         <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.38-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35z"/>
@@ -342,6 +357,7 @@
     </span>
   </a>
 
+  <script src="assets/js/i18n.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>
