@@ -28,7 +28,6 @@ window.I18N = {
     'lang.toggle': 'EN',
     'lang.toggleAria': 'Switch to English',
 
-    'nav.tagline': 'Hagamos crecer <strong>tu negocio</strong>',
     'nav.cta': 'Contáctame',
     'brand.aria': 'Cristopher Valle — inicio',
 
@@ -90,7 +89,6 @@ window.I18N = {
     'lang.toggle': 'ES',
     'lang.toggleAria': 'Cambiar a español',
 
-    'nav.tagline': 'Let’s grow <strong>your business</strong>',
     'nav.cta': 'Contact me',
     'brand.aria': 'Cristopher Valle — home',
 

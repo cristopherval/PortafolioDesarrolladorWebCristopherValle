@@ -81,7 +81,9 @@ Tipografía: **Plus Jakarta Sans** (Google Fonts). Títulos en peso 300 con la s
 
 El botón hamburguesa y el panel deslizante están **comentados** en `index.html`. Apuntaban a Sobre mí, Testimonios, Servicios SEO y Blog, que todavía no existen, y mostrar enlaces muertos resta credibilidad.
 
-El CSS y el JS siguen completos: el JS comprueba que los elementos existan antes de engancharse, así que no falla con el menú ausente. Para reactivarlo, seguí las instrucciones del comentario en `index.html` (junto al `<nav class="nav-vertical">`).
+El CSS y el JS siguen completos: el JS comprueba que los elementos existan antes de engancharse, así que no falla con el menú ausente. Para reactivarlo, seguí las instrucciones del comentario que está al inicio del `<body>` en `index.html`.
+
+La franja lateral vertical de 80 px que traía el diseño de referencia también se eliminó: sin hamburguesa ni texto rotado quedaba vacía, y el contenido gana ese ancho en todos los tamaños.
 
 Por la misma razón, la columna "Búsqueda rápida" del footer quedó solo con Portafolio y Contacto.
 

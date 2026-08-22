@@ -25,15 +25,6 @@
 </head>
 <body>
 
-  <!-- =====================================================
-       SIDEBAR VERTICAL (80px)
-       ===================================================== -->
-  <nav class="nav-vertical" aria-label="Navegación principal">
-    <div class="nav-text-wrap">
-      <p class="nav-text" data-i18n="nav.tagline">Hagamos crecer <strong>tu negocio</strong></p>
-    </div>
-  </nav>
-
   <!--
     ===========================================================
     MENU LATERAL — DESACTIVADO POR AHORA
@@ -42,20 +33,18 @@
     panel estan fuera del HTML para no mostrar enlaces muertos.
 
     Para reactivarlo cuando esas paginas existan:
-      1. Devolver el bloque .nav-icons con el boton dentro de
-         <nav class="nav-vertical">, antes de .nav-text-wrap:
+      1. Poner el boton dentro de .nav-actions, en la barra superior,
+         antes del boton de idioma:
 
-         <div class="nav-icons">
-           <button type="button" class="menu-button" id="menuButton"
-                   aria-expanded="false" aria-controls="menuPanel">
-             <span class="sr-only">Abrir menu</span>
-             <span class="hamburger" aria-hidden="true">
-               <span class="hamburger-line _1-line"></span>
-               <span class="hamburger-line _2-line"></span>
-               <span class="hamburger-line _3-line"></span>
-             </span>
-           </button>
-         </div>
+         <button type="button" class="menu-button" id="menuButton"
+                 aria-expanded="false" aria-controls="menuPanel">
+           <span class="sr-only">Abrir menu</span>
+           <span class="hamburger" aria-hidden="true">
+             <span class="hamburger-line _1-line"></span>
+             <span class="hamburger-line _2-line"></span>
+             <span class="hamburger-line _3-line"></span>
+           </span>
+         </button>
 
       2. Descomentar el bloque de abajo (overlay + panel).
       3. Agregar las claves de traduccion en assets/js/i18n.js.
@@ -99,6 +88,7 @@
     </a>
 
     <div class="nav-actions">
+
       <!-- Muestra el idioma AL QUE se cambia, no el actual -->
       <button type="button" class="lang-button" id="langButton"
               data-i18n-aria="lang.toggleAria" aria-label="Switch to English">
@@ -113,7 +103,6 @@
       <a href="#contacto" class="nav-button" data-i18n="nav.cta">Contáctame</a>
     </div>
 
-    <span class="nav-line" aria-hidden="true"></span>
   </header>
 
   <!-- =====================================================
