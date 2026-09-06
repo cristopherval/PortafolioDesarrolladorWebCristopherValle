@@ -28,6 +28,7 @@ assets/img/projects/*.jpg   Capturas reales de cada proyecto (1200x760)
 
 | Proyecto | Categoría | Enlace |
 |---|---|---|
+| Santoyo's Concrete Work | Contratista de concreto | santoyosconcrete.com |
 | FitCore HN | Tienda de suplementos deportivos | fitcore-hn.com |
 | Maderas de Honduras | Empresa forestal | maderasdehonduras.com |
 | Soto's Dog Grooming | Peluquería canina | sotosdoggrooming.com |

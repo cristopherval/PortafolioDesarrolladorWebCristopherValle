@@ -23,7 +23,7 @@ window.I18N = {
   es: {
     'meta.lang': 'es',
     'meta.title': 'Nuestro Trabajo | Cristopher Valle — Desarrollador Web',
-    'meta.description': 'Portafolio de Cristopher Valle. Conoce los proyectos de diseño y desarrollo web en los que he trabajado: FitCore HN, Maderas de Honduras, Soto’s Dog Grooming y más.',
+    'meta.description': 'Portafolio de Cristopher Valle. Conoce los proyectos de diseño y desarrollo web en los que he trabajado: Santoyo’s Concrete Work, FitCore HN, Maderas de Honduras y más.',
 
     'lang.toggle': 'EN',
     'lang.toggleAria': 'Switch to English',
@@ -36,9 +36,14 @@ window.I18N = {
 
     'project.view': 'Ver proyecto',
 
+    'santoyos.aria': 'Ver el proyecto Santoyo’s Concrete Work',
+    'santoyos.alt': 'Vista previa del sitio Santoyo’s Concrete Work, contratista de concreto en Texas',
+    'santoyos.cat': 'Contratista de concreto',
+
     'fitcore.aria': 'Ver el proyecto FitCore HN',
     'fitcore.alt': 'Vista previa del sitio FitCore HN, tienda de suplementos deportivos',
     'fitcore.cat': 'Tienda de suplementos deportivos',
+
 
     'maderas.aria': 'Ver el proyecto Maderas de Honduras',
     'maderas.alt': 'Vista previa del sitio Maderas de Honduras, aserradero',
@@ -58,6 +63,7 @@ window.I18N = {
     'tag.ecommerce': 'E-commerce',
     'tag.catalog': 'Catálogo',
     'tag.booking': 'Reservas',
+    'tag.quotes': 'Cotizaciones',
 
     'cta.title': 'Tenemos <strong>tu solución</strong>',
     'cta.sub': 'Escríbenos sin compromiso.',
@@ -84,7 +90,7 @@ window.I18N = {
   en: {
     'meta.lang': 'en',
     'meta.title': 'Our Work | Cristopher Valle — Web Developer',
-    'meta.description': 'Cristopher Valle’s portfolio. A look at the web design and development projects I have built: FitCore HN, Maderas de Honduras, Soto’s Dog Grooming and more.',
+    'meta.description': 'Cristopher Valle’s portfolio. A look at the web design and development projects I have built: Santoyo’s Concrete Work, FitCore HN, Maderas de Honduras and more.',
 
     'lang.toggle': 'ES',
     'lang.toggleAria': 'Cambiar a español',
@@ -96,6 +102,10 @@ window.I18N = {
     'hero.sub': 'A look at my past projects — these are some of my favorites.',
 
     'project.view': 'View project',
+
+    'santoyos.aria': 'View the Santoyo’s Concrete Work project',
+    'santoyos.alt': 'Preview of the Santoyo’s Concrete Work website, a concrete contractor in Texas',
+    'santoyos.cat': 'Concrete contractor',
 
     'fitcore.aria': 'View the FitCore HN project',
     'fitcore.alt': 'Preview of the FitCore HN website, a sports supplement store',
@@ -119,6 +129,7 @@ window.I18N = {
     'tag.ecommerce': 'E-commerce',
     'tag.catalog': 'Catalog',
     'tag.booking': 'Booking',
+    'tag.quotes': 'Quotes',
 
     'cta.title': 'We have <strong>your solution</strong>',
     'cta.sub': 'Message us, no strings attached.',
