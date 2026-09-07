@@ -15,6 +15,7 @@ python -m http.server 8000
 ## Estructura
 
 ```
+contacto.html               Formulario de contacto (envía por WhatsApp o SMS)
 index.html                  Página completa (nav, encabezado, grid, newsletter, footer)
 assets/css/style.css        Sistema de diseño completo
 assets/js/main.js           Menú, círculo que sigue al mouse, reveals, formulario
@@ -87,6 +88,20 @@ El CSS y el JS siguen completos: el JS comprueba que los elementos existan antes
 La franja lateral vertical de 80 px que traía el diseño de referencia también se eliminó: sin hamburguesa ni texto rotado quedaba vacía, y el contenido gana ese ancho en todos los tamaños.
 
 Por la misma razón, la columna "Búsqueda rápida" del footer quedó solo con Portafolio y Contacto.
+
+## Página de contacto
+
+`contacto.html` pide nombre, teléfono y una descripción, y ofrece dos botones a la par: **WhatsApp** y **SMS**.
+
+**El sitio es estático, no hay servidor: el formulario no envía nada por sí solo.** Lo que hace es armar el mensaje con lo que escribió el visitante y abrir la app correspondiente con el texto ya listo; el visitante da "enviar" desde su propio WhatsApp o app de mensajes. El mensaje llega desde el número del visitante, no desde un sistema.
+
+Consecuencias prácticas:
+
+- El botón de **SMS** solo funciona en dispositivos que manejan SMS. En una laptop normalmente no hace nada.
+- Si el visitante abandona sin darle enviar en su app, no queda registro en ningún lado.
+- Si algún día querés que los mensajes lleguen solos a tu correo o a una base de datos, hace falta un backend o un servicio tipo Formspree.
+
+El número de destino está en un solo lugar: la constante `PHONE` al inicio del bloque 4 de `assets/js/main.js`.
 
 ## Verificado
 

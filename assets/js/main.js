@@ -35,14 +35,25 @@
 
     document.documentElement.lang = t['meta.lang'] || lang;
 
-    if (t['meta.title']) document.title = t['meta.title'];
+    // Cada pagina puede declarar sus propias claves de <title> y
+    // descripcion con data-meta-title / data-meta-desc en el <html>
+    var root = document.documentElement.dataset;
+    var titleKey = root.metaTitle || 'meta.title';
+    var descKey = root.metaDesc || 'meta.description';
+
+    if (t[titleKey]) document.title = t[titleKey];
 
     var desc = document.querySelector('meta[name="description"]');
-    if (desc && t['meta.description']) desc.setAttribute('content', t['meta.description']);
+    if (desc && t[descKey]) desc.setAttribute('content', t[descKey]);
 
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var v = t[el.getAttribute('data-i18n')];
       if (v != null) el.innerHTML = v;
+    });
+
+    document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
+      var v = t[el.getAttribute('data-i18n-ph')];
+      if (v != null) el.setAttribute('placeholder', v);
     });
 
     document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
@@ -162,7 +173,98 @@
   }
 
   /* -------------------------------------------------------
-     4. Año del copyright
+     4. Formulario de contacto -> WhatsApp o SMS
+
+     No hay servidor: el formulario arma el mensaje con lo que
+     escribe el visitante y abre la app correspondiente con el
+     texto ya listo. El visitante da "enviar" desde su app.
+     ------------------------------------------------------- */
+  var PHONE = '50433644559';   // numero de destino, sin + ni espacios
+
+  var contactForm = document.getElementById('contactForm');
+
+  if (contactForm) {
+    var fName = document.getElementById('cf-name');
+    var fPhone = document.getElementById('cf-phone');
+    var fMsg = document.getElementById('cf-msg');
+    var errorBox = document.getElementById('contactError');
+
+    function t(key, fallback) {
+      var table = dict[currentLang];
+      return (table && table[key]) || fallback;
+    }
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.hidden = false;
+    }
+
+    // Devuelve el mensaje ya formateado, o null si falta algo
+    function buildMessage() {
+      errorBox.hidden = true;
+      [fName, fPhone, fMsg].forEach(function (f) { f.classList.remove('has-error'); });
+
+      var name = fName.value.trim();
+      var phone = fPhone.value.trim();
+      var msg = fMsg.value.trim();
+
+      if (!name) {
+        fName.classList.add('has-error');
+        showError(t('contact.errName', 'Escribe tu nombre.'));
+        fName.focus();
+        return null;
+      }
+      if (!phone) {
+        fPhone.classList.add('has-error');
+        showError(t('contact.errPhone', 'Escribe tu número de teléfono.'));
+        fPhone.focus();
+        return null;
+      }
+      if (!msg) {
+        fMsg.classList.add('has-error');
+        showError(t('contact.errMsg', 'Cuéntame brevemente qué necesitas.'));
+        fMsg.focus();
+        return null;
+      }
+
+      return t('contact.tplIntro', 'Hola Cristopher, soy') + ' ' + name + '.\n' +
+             t('contact.tplPhone', 'Teléfono:') + ' ' + phone + '\n\n' + msg;
+    }
+
+    var waButton = document.getElementById('sendWhatsapp');
+    var smsButton = document.getElementById('sendSms');
+
+    if (waButton) {
+      waButton.addEventListener('click', function () {
+        var body = buildMessage();
+        if (!body) return;
+        window.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent(body), '_blank', 'noopener');
+      });
+    }
+
+    if (smsButton) {
+      smsButton.addEventListener('click', function () {
+        var body = buildMessage();
+        if (!body) return;
+        // "?&body=" funciona tanto en iOS como en Android; cada uno
+        // espera un separador distinto y esta forma cubre los dos.
+        window.location.href = 'sms:+' + PHONE + '?&body=' + encodeURIComponent(body);
+      });
+    }
+
+    // Al corregir un campo se limpia su marca de error
+    [fName, fPhone, fMsg].forEach(function (f) {
+      f.addEventListener('input', function () {
+        if (f.value.trim()) {
+          f.classList.remove('has-error');
+          errorBox.hidden = true;
+        }
+      });
+    });
+  }
+
+  /* -------------------------------------------------------
+     5. Año del copyright
      ------------------------------------------------------- */
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());

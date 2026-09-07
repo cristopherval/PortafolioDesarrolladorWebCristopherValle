@@ -607,6 +607,118 @@ p  { margin: 0 0 16px; }
 .footer-bottom a:hover { color: var(--accent-text); }
 
 /* ---------------------------------------------------------
+   Formulario de contacto
+   --------------------------------------------------------- */
+
+.contact-form {
+  width: 100%;
+  max-width: 680px;
+}
+
+.field { margin-bottom: 28px; }
+
+.field-label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--soft-gray);
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -.03em;
+}
+
+.field-input {
+  display: block;
+  width: 100%;
+  padding: 18px 20px;
+  border: 1px solid var(--white);
+  background-color: transparent;
+  color: var(--white);
+  font-family: inherit;
+  font-size: 16px;
+  letter-spacing: -.03em;
+  transition: border-color .2s;
+}
+.field-input::placeholder { color: var(--medium-gray); }
+.field-input:focus {
+  outline: none;
+  border-color: var(--accent-text);
+}
+.field-input.has-error { border-color: var(--red); }
+
+.field-textarea {
+  min-height: 140px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.form-error {
+  margin: 0 0 20px;
+  color: var(--red);
+  font-size: 14px;
+}
+.form-error[hidden] { display: none; }
+
+/* Los dos botones de envío, a la par */
+.form-actions {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.action-button {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 18px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color .2s, color .2s, transform .2s cubic-bezier(.22,.61,.36,1);
+}
+.action-button:hover { transform: translateY(-2px); }
+.action-button svg { flex: none; }
+/* en pantallas angostas el texto envuelve a dos lineas en vez de
+   cortarse: los botones tienen que seguir cabiendo a la par */
+.action-button span {
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* verde de WhatsApp: es el color con el que se reconoce */
+.action-whatsapp {
+  background-color: #25d366;
+  color: #fff;
+}
+.action-whatsapp:hover { background-color: #1fbb59; }
+
+/* SMS toma el acento del sitio, para diferenciarlo */
+.action-sms {
+  background-color: transparent;
+  border-color: var(--white);
+  color: var(--white);
+}
+.action-sms:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.form-note {
+  margin: 20px 0 0;
+  color: var(--soft-gray);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------
    Botón flotante de WhatsApp
    Verde oficial de WhatsApp a proposito: es el color con el que
    la gente reconoce el boton al instante, aunque el acento del
@@ -760,6 +872,10 @@ p  { margin: 0 0 16px; }
   .menu-panel { padding: 90px 28px 32px; }
   .footer-grid { grid-template-columns: 1fr; gap: 40px; }
   .footer { padding-top: 56px; }
+
+  .field-input { padding: 16px; font-size: 15px; }
+  .form-actions { gap: 12px; }
+  .action-button { padding: 18px 12px; font-size: 12px; gap: 8px; }
 }
 
 /* En pantallas muy angostas el logo solo, para que quepan las acciones */
@@ -769,6 +885,10 @@ p  { margin: 0 0 16px; }
   .lang-button { padding: 0 10px; font-size: 10px; }
   /* el globo se va: con dos letras basta y libera espacio */
   .lang-button svg { display: none; }
+
+  /* los dos botones siguen a la par: solo se aprieta el texto */
+  .action-button { padding: 16px 8px; font-size: 11px; gap: 6px; }
+  .action-button svg { width: 17px; height: 17px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
