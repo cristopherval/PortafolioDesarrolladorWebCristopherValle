@@ -1,0 +1,74 @@
+---
+import '../../styles/demos.css';
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import corte from '../../assets/demos/corte.jpg';
+import detalles from '../../assets/demos/detalles.jpg';
+import dueno from '../../assets/demos/dueno.jpg';
+import nombre from '../../assets/demos/nombre.jpg';
+import raza from '../../assets/demos/raza.jpg';
+import Contactar from '../Contactar.astro';
+import type { Idioma } from '../../config';
+import { traductor } from '../../i18n';
+import { DEMOS } from '../../i18n/demos';
+import { nuevoEstado, vistaCalc } from '../../scripts/demo-obra-vistas';
+import { encabezado, nuevoPerro, vistaPaso, type Fotos } from '../../scripts/demo-perros-vistas';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const t = traductor(idioma);
+const o = DEMOS[idioma].obra;
+const p = DEMOS[idioma].perros;
+
+// Mismo nivel que las apps de clientes, sin su marca, sus datos ni sus precios.
+// Fotos: CC0 (rawpixel, por Openverse).
+const url = async (src: ImageMetadata) => (await getImage({ src, width: 640, format: 'webp' })).src;
+const fotos: Fotos = { nombre: await url(nombre), dueno: await url(dueno), raza: await url(raza), detalles: await url(detalles), corte: await url(corte) };
+const json = (v: unknown) => JSON.stringify(v).replace(/</g, '\\u003c');
+const menu = [
+  { ver: 'calc', texto: o.calc, d: 'M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1 3v4h10V5zm0 7v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2zm-8 4v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2z' },
+  { ver: 'cotizaciones', texto: o.cotizaciones, d: 'M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5zM7 12v2h10v-2zm0 4v2h7v-2z' },
+  { ver: 'finanzas', texto: o.finanzas, d: 'M4 3h16v18H4zm3 3v4h10V6zm0 7v2h4v-2zm0 3.500v2h4v-2zm6-3.500v5.500h4V13z' },
+  { ver: 'trafico', texto: o.trafico, d: 'M3 3h2v16h16v2H3zm5 8h2.500v6H8zm4.5-4H15v10h-2.500zM17 10h2.500v7H17z' },
+];
+---
+
+<section class="apps" id="apps">
+  <h2>{t('home.apps.title')}</h2>
+  <p class="apps-sub">{t('home.apps.sub')}</p>
+  <div class="apps-list">
+    <article class="app app-obra">
+      <div class="app-screen">
+        <div class="tel obra" id="demoObra" role="group" aria-label={o.app}>
+          <header class="o-bar">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff" /><circle cx="20" cy="20" r="16.5" fill="#ffb52e" /><path d="M9 24l11-5.5 11 5.5-11 5.500z" fill="#fff" /><path d="M9 24v3l11 5.500V29.500zM31 24v3l-11 5.500V29.500z" fill="#cfd4dd" /><path d="M14 9l9 2-2 7h-6z" fill="#fff" /><path d="M16 18h4l1.5 5h-6z" fill="#111" /></svg>
+            <p><b>{o.marca}</b><span>{o.giro}</span></p>
+            <button type="button" data-tema aria-label={o.ajustes}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 0 18zm0-2a11 11 0 1 1 0 22 11 11 0 0 1 0-22z" /></svg></button>
+          </header>
+          <div class="o-pantalla" tabindex="0" role="region" aria-label={o.app} set:html={vistaCalc(o, nuevoEstado())} />
+          <p class="o-aviso" role="status"></p>
+          <nav aria-label={o.app}>
+            {menu.map((m, i) => <button type="button" data-ver={m.ver} aria-current={i === 0 ? 'true' : undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d={m.d} /></svg>{m.texto}</button>)}
+          </nav>
+          <script is:inline type="application/json" set:html={json(o)} />
+        </div>
+      </div>
+      <div class="app-body"><h3>{t('home.a1.t')}</h3><p>{t('home.a1.d')}</p><Contactar idioma={idioma} tema="obra" oscuro /></div>
+    </article>
+
+    <article class="app app-perros">
+      <div class="app-screen">
+        <form class="tel perros" id="demoPerros" autocomplete="off" novalidate aria-label={p.app}>
+          <header class="p-bar">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#2ba0c4" /><circle cx="20" cy="20" r="15.5" fill="#ef5f9a" /><g fill="#fff"><ellipse cx="20" cy="24.5" rx="5.8" ry="4.8" /><ellipse cx="12.5" cy="18.5" rx="2.3" ry="3.1" /><ellipse cx="17.2" cy="14.5" rx="2.4" ry="3.3" /><ellipse cx="22.8" cy="14.5" rx="2.4" ry="3.3" /><ellipse cx="27.5" cy="18.5" rx="2.3" ry="3.1" /></g></svg>
+            <b data-marca>{p.marca}</b>
+            <div class="p-idioma">{(['en', 'es'] as const).map((l) => <button type="button" data-idioma={l} aria-pressed={l === idioma ? 'true' : 'false'}>{l.toUpperCase()}</button>)}</div>
+          </header>
+          <div data-cabeza set:html={encabezado(p, 0)} />
+          <div class="p-zona" data-zona set:html={vistaPaso(p, 0, nuevoPerro(), fotos)} />
+          <script is:inline type="application/json" set:html={json({ textos: { en: DEMOS.en.perros, es: DEMOS.es.perros }, fotos })} />
+        </form>
+      </div>
+      <div class="app-body"><h3>{t('home.a2.t')}</h3><p>{t('home.a2.d')}</p><Contactar idioma={idioma} tema="citas" oscuro /></div>
+    </article>
+  </div>
+</section>

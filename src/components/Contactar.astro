@@ -1,0 +1,10 @@
+---
+import { RUTAS, type Idioma, type Tema } from '../config';
+import { traductor } from '../i18n';
+/** Botón hacia el formulario. Con `tema`, el mensaje llega ya empezado. */
+interface Props { idioma: Idioma; tema?: Tema; oscuro?: boolean }
+const { idioma, tema, oscuro = false } = Astro.props;
+const t = traductor(idioma);
+---
+
+<a href={RUTAS.contacto[idioma] + (tema ? `?tema=${tema}` : '')} class:list={['button', { 'button-dark': oscuro }]}>{t(tema ? `pedir.${tema}` : 'home.hero.cta')}</a>

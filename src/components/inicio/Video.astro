@@ -1,0 +1,20 @@
+---
+import { getImage } from 'astro:assets';
+import fija from '../../assets/hero/oficina.jpg';
+import fijaMovil from '../../assets/hero/oficina-movil.jpg';
+import video from '../../assets/hero/oficina.mp4?url';
+import videoMovil from '../../assets/hero/oficina-movil.mp4?url';
+/**
+ * Fondo de la portada. Al bajar se disuelve y deja ver el valle (valle.ts).
+ * Clips: Mixkit, Stock Video Free License (918, 1728, 42644, 42664, 42666).
+ */
+const [ancha, angosta] = await Promise.all([getImage({ src: fija, format: 'webp', quality: 70 }), getImage({ src: fijaMovil, format: 'webp', quality: 70 })]);
+---
+
+<div class="fondo" id="fondo" aria-hidden="true">
+  <picture>
+    <source media="(max-aspect-ratio: 4/5)" srcset={angosta.src} />
+    <img src={ancha.src} alt="" width={fija.width} height={fija.height} fetchpriority="high" />
+  </picture>
+  <video muted loop playsinline preload="none" tabindex="-1" data-ancho={video} data-angosto={videoMovil}></video>
+</div>

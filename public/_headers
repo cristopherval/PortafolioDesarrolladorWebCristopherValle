@@ -1,0 +1,9 @@
+# La CSP va en un <meta> dentro del layout (igual que en BarberHN).
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()
+
+/_astro/*
+  Cache-Control: public, max-age=0, must-revalidate

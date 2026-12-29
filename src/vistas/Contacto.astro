@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+import Barra from '../components/Barra.astro';
+import Cliente from '../components/Cliente.astro';
+import FormularioContacto from '../components/FormularioContacto';
+import Pie from '../components/Pie.astro';
+import { TEMAS, type Idioma } from '../config';
+import { CLIENTES } from '../data/clientes';
+import { traductor } from '../i18n';
+import Base from '../layouts/Base.astro';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const t = traductor(idioma);
+
+// Solo viajan al navegador los textos que usa el formulario
+const textos = {
+  nombre: t('contact.name'), nombreEj: t('contact.namePh'), errNombre: t('contact.errName'),
+  correo: t('contact.email'), correoEj: t('contact.emailPh'), errCorreo: t('contact.errEmail'),
+  telefono: t('contact.phone'), telefonoEj: t('contact.phonePh'),
+  mensaje: t('contact.msg'), mensajeEj: t('contact.msgPh'), errMensaje: t('contact.errMsg'),
+  enviar: t('contact.send'), enviando: t('contact.sending'), ok: t('contact.ok'), fallo: t('contact.fail'),
+  whatsapp: t('contact.wa'), saludo: t('contact.tplIntro'), tel: t('contact.tplPhone'),
+};
+const inicios = Object.fromEntries(TEMAS.map((k) => [k, t(`pedir.${k}.msg`)]));
+---
+
+<Base idioma={idioma} pagina="contacto" titulo={t('meta.title.contact')} descripcion={t('meta.description.contact')}>
+  <Barra idioma={idioma} pagina="contacto" />
+  <main id="main" class="grid min-h-svh content-start gap-x-[6vw] gap-y-12 bg-linear-to-b from-noche to-profundo px-(--gutter) pt-[calc(var(--bar-h)+7vh)] pb-24 lg:grid-cols-[1fr_1.1fr]">
+    <div>
+      <h1 class="max-w-[10ch] text-[clamp(42px,6vw,92px)]">{t('home.close.title')}</h1>
+      <p class="mt-6 max-w-[34ch] text-xl text-cielo">{t('contact.sub')}</p>
+    </div>
+    <FormularioContacto client:load textos={textos} inicios={inicios} />
+    <section class="confian" aria-labelledby="confian">
+      <h2 id="confian">{t('contact.clientes')}</h2>
+      <ul>{CLIENTES.map((c) => <li><Cliente cliente={c} /></li>)}</ul>
+    </section>
+  </main>
+  <Pie idioma={idioma} />
+</Base>

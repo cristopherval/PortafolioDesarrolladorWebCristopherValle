@@ -1,0 +1,31 @@
+---
+import Contactar from '../Contactar.astro';
+import type { Idioma } from '../../config';
+import { ESCENAS } from '../../data/escenas';
+import { SERVICIOS } from '../../data/servicios';
+import { traductor } from '../../i18n';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const t = traductor(idioma);
+---
+
+<section class="services" id="services">
+  <h2>{t('home.serv.title')}</h2>
+  <div class="services-grid">
+    <!-- El dibujo cambia según el servicio que pasa por el centro -->
+    <div class="stage" aria-hidden="true">
+      {SERVICIOS.map((s, i) => <svg viewBox="0 0 480 400" class:list={['escena', { 'is-on': i === 0 }]} set:html={ESCENAS[s]} />)}
+    </div>
+    <ul class="services-list">
+      {
+        SERVICIOS.map((s, i) => (
+          <li id={s} class:list={{ 'is-on': i === 0 }}>
+            <h3>{t(`home.${s}.t`)}</h3>
+            <p>{t(`home.${s}.d`)}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <Contactar idioma={idioma} tema="cotizar" />
+</section>

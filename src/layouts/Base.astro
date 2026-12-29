@@ -1,0 +1,85 @@
+---
+import '@fontsource-variable/plus-jakarta-sans';
+import { absoluta, LOCALES, MARCA, publico, RUTAS, type Idioma, type Pagina } from '../config';
+
+interface Props {
+  idioma: Idioma;
+  pagina: Pagina;
+  titulo: string;
+  descripcion: string;
+  colorBarra?: string;
+  /** false en páginas que Google no debe mostrar. */
+  indexar?: boolean;
+}
+const { idioma, pagina, titulo, descripcion, colorBarra = '#01040c', indexar = true } = Astro.props;
+
+// Datos del negocio para Google
+const NEGOCIO = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: MARCA.nombre,
+  description: descripcion,
+  url: absoluta(RUTAS.inicio.en),
+  logo: absoluta(publico('icono-512.png')),
+  image: absoluta(publico('compartir.jpg')),
+  email: MARCA.correo,
+  telephone: `+${MARCA.whatsapp}`,
+  founder: { '@type': 'Person', name: MARCA.persona },
+  areaServed: 'Worldwide',
+  knowsLanguage: ['en', 'es'],
+  sameAs: [MARCA.instagram],
+};
+
+// FormSubmit recibe el formulario de contacto; todo lo demás sale de este sitio.
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self' data:",
+  `connect-src 'self' https://formsubmit.co${import.meta.env.DEV ? ' ws:' : ''}`,
+  "form-action 'self' https://formsubmit.co",
+  "base-uri 'self'",
+  "object-src 'none'",
+].join('; ');
+---
+
+<!doctype html>
+<html lang={idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content={CSP} />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content={colorBarra} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={MARCA.nombre} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:locale" content={LOCALES[idioma]} />
+    {
+      indexar && (
+        <>
+          <meta property="og:url" content={absoluta(RUTAS[pagina][idioma])} />
+          <meta property="og:image" content={absoluta(publico('compartir.jpg'))} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta name="twitter:card" content="summary_large_image" />
+          <link rel="canonical" href={absoluta(RUTAS[pagina][idioma])} />
+          <link rel="alternate" hreflang="en" href={absoluta(RUTAS[pagina].en)} />
+          <link rel="alternate" hreflang="es" href={absoluta(RUTAS[pagina].es)} />
+          <link rel="alternate" hreflang="x-default" href={absoluta(RUTAS[pagina].en)} />
+        </>
+      )
+    }
+    {!indexar && <meta name="robots" content="noindex" />}
+    {MARCA.verificacionGoogle && <meta name="google-site-verification" content={MARCA.verificacionGoogle} />}
+    {indexar && pagina === 'inicio' && <script is:inline type="application/ld+json" set:html={JSON.stringify(NEGOCIO)} />}
+    <link rel="icon" type="image/svg+xml" href={publico('icono.svg')} />
+    <link rel="apple-touch-icon" href={publico('icono-180.png')} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

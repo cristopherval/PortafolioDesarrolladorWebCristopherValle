@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import Contactar from '../Contactar.astro';
+import { RUTAS, type Idioma } from '../../config';
+import { PROYECTOS } from '../../data/proyectos';
+import { traductor } from '../../i18n';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const t = traductor(idioma);
+---
+
+<section class="work" id="work">
+  <h2>{t('home.work.title')}</h2>
+  <ul class="projects">
+    {
+      PROYECTOS.map(
+        (p) =>
+          p.resumen && (
+            <li class="project">
+              <a href={p.url} target="_blank" rel="noopener">
+                <Image src={p.imagen} alt={t(`${p.id}.alt`)} widths={[480, 800, 1200]} sizes="(max-width: 767px) 90vw, 33vw" />
+                <div class="project-text">
+                  <h3>{p.nombre}</h3>
+                  <p>{t(p.resumen)}</p>
+                  <ul class="tags">
+                    <li>{t('tag.design')}</li>
+                    {p.etiqueta && <li>{t(p.etiqueta)}</li>}
+                  </ul>
+                </div>
+              </a>
+            </li>
+          )
+      )
+    }
+  </ul>
+  <div class="actions">
+    <Contactar idioma={idioma} tema="sitio" oscuro />
+    <a href={RUTAS.portafolio[idioma]} class="text-link">{t('home.work.all')}</a>
+  </div>
+</section>

@@ -1,0 +1,111 @@
+---
+import '../styles/portafolio.css';
+import { Image } from 'astro:assets';
+import IconoWhatsapp from '../components/IconoWhatsapp.astro';
+import Barra from '../components/Barra.astro';
+import { MARCA, RUTAS, type Idioma } from '../config';
+import { PROYECTOS } from '../data/proyectos';
+import { traductor, type Clave } from '../i18n';
+import Base from '../layouts/Base.astro';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const t = traductor(idioma);
+---
+
+<Base idioma={idioma} pagina="portafolio" titulo={t('meta.title')} descripcion={t('meta.description')} colorBarra="#01040c">
+  <Barra idioma={idioma} pagina="portafolio" />
+
+  <main class="page" id="main">
+    <div class="page-content">
+      <section class="section section-basic" id="portafolio">
+        <div class="container medium-container">
+          <div class="section-header large-header">
+            <div class="section-flex">
+              <h1 class="size-2 no-margin-bottom reveal" set:html={t('hero.title')} />
+              <span class="section-line reveal" aria-hidden="true"></span>
+              <div class="content-270"><p class="no-margin-bottom reveal">{t('hero.sub')}</p></div>
+            </div>
+          </div>
+          <ul class="project-grid">
+            {
+              PROYECTOS.map((p) => (
+                <li class="project-item reveal">
+                  <article class="project-link">
+                    <div class="project-media">
+                      <a href={p.url} target="_blank" rel="noopener" class="portfolio-link-block" aria-label={t(`${p.id}.aria`)}>
+                        <Image src={p.imagen} class="portfolio-image" alt={t(`${p.id}.alt`)} widths={[480, 800, 1200]} sizes="(max-width: 767px) 90vw, 50vw" />
+                      </a>
+                      <span class="stripe stripe-green" aria-hidden="true" />
+                      <span class="stripe stripe-black" aria-hidden="true" />
+                      <span class="mouse-link" aria-hidden="true"><span class="label-small black-link">{t('project.view')}</span></span>
+                    </div>
+                    <div class="project-link-content">
+                      <div class="section-header">
+                        <h3>{p.nombreClave ? t(p.nombreClave) : p.nombre}</h3>
+                        <p class="label no-margin-bottom">{t(`${p.id}.cat`)}</p>
+                      </div>
+                      <div class="project-tags">
+                        {(['tag.design', 'tag.dev', p.etiqueta] as (Clave | undefined)[]).map((e) => e && <span class="project-tag"><span class="project-tag-text">{t(e)}</span></span>)}
+                      </div>
+                    </div>
+                  </article>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <section class="section section-basic" id="contacto">
+        <div class="container medium-container">
+          <div class="cta-flex">
+            <div class="cta-text">
+              <h2 class="no-margin-bottom reveal" set:html={t('cta.title')} />
+              <p class="cta-sub reveal">{t('cta.sub')}</p>
+            </div>
+            <div class="cta-actions reveal">
+              <a class="cta-button" href={`${RUTAS.contacto[idioma]}?tema=sitio`}>{t('pedir.sitio')}</a>
+              <a class="cta-button cta-secondary" href={t('cta.href')} target="_blank" rel="noopener"><IconoWhatsapp lado={22} /><span>{t('cta.button')}</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="container medium-container">
+          <div class="footer-grid">
+            <div>
+              <p class="footer-title">{t('footer.quick')}</p>
+              <ul class="footer-links">
+                <li><a href={RUTAS.inicio[idioma]} class="footer-link">{MARCA.nombre}</a></li>
+                <li><a href={RUTAS.contacto[idioma]} class="footer-link">{t('footer.contact')}</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="footer-title">{t('footer.contactTitle')}</p>
+              <dl class="footer-contact">
+                <div><dt>WhatsApp</dt><dd><a href={t('wa.href')} target="_blank" rel="noopener">{MARCA.whatsappVisible}</a></dd></div>
+                <div><dt>E-mail</dt><dd><a href={`mailto:${MARCA.correo}`}>{MARCA.correo}</a></dd></div>
+                <div><dt>{t('footer.coverage')}</dt><dd>{t('footer.coverageValue')}</dd></div>
+              </dl>
+            </div>
+            <div>
+              <p class="footer-title">{t('footer.follow')}</p>
+              <div class="social-list" style="padding-top:0"><a href={MARCA.instagram} class="social-link" target="_blank" rel="noopener">Instagram</a></div>
+            </div>
+          </div>
+          <div class="footer-bottom"><p style="margin:0">Copyright © {new Date().getFullYear()} {MARCA.nombre}. {t('footer.rights')}</p></div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <a class="whatsapp-fab" href={t('wa.href')} target="_blank" rel="noopener" aria-label={t('wa.aria')}>
+    <span class="whatsapp-fab-label" aria-hidden="true">{t('wa.label')}</span>
+    <span class="whatsapp-fab-icon"><IconoWhatsapp lado={30} /></span>
+  </a>
+</Base>
+
+<script>
+  import '../scripts/portafolio';
+</script>

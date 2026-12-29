@@ -1,0 +1,14 @@
+---
+import { publico } from '../config';
+import type { Cliente } from '../data/clientes';
+/** Recuadro de un cliente: su logo, o su nombre si no hay logo. */
+interface Props { cliente: Cliente }
+const { cliente: c } = Astro.props;
+const Caja = c.url ? 'a' : 'div';
+const enlace = c.url ? { href: c.url, target: '_blank', rel: 'noopener' } : {};
+---
+
+<Caja class="client" {...enlace}>
+  {c.logo && <img src={publico(`clientes/${c.logo}`)} alt={c.rotulo ? '' : c.nombre} loading="lazy" />}
+  {(c.rotulo || !c.logo) && <span>{c.nombre}</span>}
+</Caja>

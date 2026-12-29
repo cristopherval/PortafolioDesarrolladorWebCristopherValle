@@ -1,0 +1,14 @@
+---
+import '../styles/global.css';
+import Barra from '../components/Barra.astro';
+import { RUTAS } from '../config';
+import Base from '../layouts/Base.astro';
+---
+
+<Base indexar={false} idioma="en" pagina="inicio" titulo="Page not found | Valley Labs" descripcion="This page does not exist.">
+  <Barra idioma="en" pagina="inicio" />
+  <main id="main" class="grid min-h-svh content-center justify-items-start gap-8 px-(--gutter)">
+    <h1 class="max-w-[12ch] text-[clamp(42px,7vw,100px)]">This page doesn’t exist</h1>
+    <a href={RUTAS.inicio.en} class="button">Go to the home page</a>
+  </main>
+</Base>

@@ -1,0 +1,23 @@
+---
+import Cliente from '../Cliente.astro';
+import type { Idioma } from '../../config';
+import { CLIENTES } from '../../data/clientes';
+import { traductor } from '../../i18n';
+interface Props { idioma: Idioma }
+const t = traductor(Astro.props.idioma);
+---
+
+<section class="clients" id="clients">
+  <div class="clients-head">
+    <h2 id="clients-title">{t('home.clients.title')}</h2>
+    <button type="button" id="clientsToggle" hidden aria-pressed="false">
+      <span class="when-playing">{t('home.clients.pause')}</span>
+      <span class="when-paused">{t('home.clients.play')}</span>
+    </button>
+  </div>
+  <div class="rail" id="clientsRail" role="region" aria-labelledby="clients-title" tabindex="0">
+    <ul>
+      {CLIENTES.map((c) => <li><Cliente cliente={c} /></li>)}
+    </ul>
+  </div>
+</section>

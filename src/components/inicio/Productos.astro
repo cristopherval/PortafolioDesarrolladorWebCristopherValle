@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import Contactar from '../Contactar.astro';
+import type { Idioma } from '../../config';
+import { PRODUCTOS } from '../../data/productos';
+import { traductor } from '../../i18n';
+import billeteEn from '../../assets/productos/billete-en.webp';
+import billeteEs from '../../assets/productos/billete-hn.webp';
+import kartaEn from '../../assets/productos/karta-en.webp';
+import kartaEs from '../../assets/productos/karta.webp';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const t = traductor(idioma);
+const [billete, karta] = idioma === 'en' ? [billeteEn, kartaEn] : [billeteEs, kartaEs];
+---
+
+<section class="products" id="products">
+  <div>
+    <h2>{t('home.prod.title')}</h2>
+    <ul class="products-list">
+      {
+        PRODUCTOS.map((p) => (
+          <li>
+            <a href={p.url} target="_blank" rel="noopener">
+              <h3>{p.nombre}</h3>
+              <span class="product-for">{t(`home.${p.id}.t`)}</span>
+              <p>{t(`home.${p.id}.d`)}</p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="actions"><Contactar idioma={idioma} tema="software" /></div>
+  </div>
+  <div class="phones">
+    <Image loading="eager" class="phone phone-back" src={billete} alt={t('home.prod.alt1')} />
+    <Image loading="eager" class="phone phone-front" src={karta} alt={t('home.prod.alt2')} />
+  </div>
+</section>

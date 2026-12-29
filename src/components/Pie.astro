@@ -1,0 +1,12 @@
+---
+import { MARCA, type Idioma } from '../config';
+import { traductor } from '../i18n';
+interface Props { idioma: Idioma }
+const t = traductor(Astro.props.idioma);
+---
+
+<footer class="foot">
+  <p>© {new Date().getFullYear()} {MARCA.nombre}</p>
+  <p>{t('footer.locationValue')}</p>
+  <a href={MARCA.instagram} target="_blank" rel="noopener">Instagram</a>
+</footer>

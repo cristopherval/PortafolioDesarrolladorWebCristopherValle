@@ -1,0 +1,59 @@
+---
+import '../styles/barra.css';
+import Marca from './Marca.astro';
+import { MARCA, RUTAS, type Idioma, type Pagina } from '../config';
+import { GRUPOS } from '../data/servicios';
+import { traductor } from '../i18n';
+interface Props { idioma: Idioma; pagina: Pagina }
+const { idioma, pagina } = Astro.props;
+const t = traductor(idioma);
+const otro: Idioma = idioma === 'en' ? 'es' : 'en';
+const inicio = RUTAS.inicio[idioma];
+---
+
+<a class="skip" href="#main">{t('home.skip')}</a>
+<header class:list={['bar', { 'bar-solid': pagina !== 'inicio' }]}>
+  <a href={inicio} class="bar-brand">
+    <Marca />
+    <span>{MARCA.nombre}</span>
+  </a>
+  <nav class="bar-links">
+    <button type="button" class="solo-ancho" data-menu aria-expanded="false" aria-controls="menu">
+      {t('home.nav.services')}
+      <svg class="flecha" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2 4 4 4 4-4" /></svg>
+    </button>
+    <a class="solo-ancho" href={RUTAS.portafolio[idioma]} aria-current={pagina === 'portafolio' ? 'page' : undefined}>{t('home.nav.work')}</a>
+    <a class="solo-ancho" href={RUTAS[pagina][otro]} hreflang={otro} lang={otro} aria-label={t('nav.idioma')}>{otro.toUpperCase()}</a>
+    <a href={RUTAS.contacto[idioma]} class:list={{ 'bar-cta': pagina !== 'contacto' }} aria-current={pagina === 'contacto' ? 'page' : undefined}>{t('home.nav.contact')}</a>
+    <button type="button" class="solo-movil" data-menu aria-expanded="false" aria-controls="menu" aria-label={t('nav.menu')}>
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="abre" d="M4 7h16M4 12h16M4 17h16" /><path class="cierra" d="m6 6 12 12M18 6 6 18" /></svg>
+    </button>
+  </nav>
+
+  <div class="menu" id="menu" hidden>
+    <div class="menu-paginas solo-movil">
+      <a href={RUTAS.portafolio[idioma]}>{t('home.nav.work')}</a>
+      <a href={RUTAS[pagina][otro]} hreflang={otro} lang={otro}>{otro === 'es' ? 'Español' : 'English'}</a>
+    </div>
+    {
+      GRUPOS.map((g) => (
+        <div class="menu-grupo">
+          <p id={`menu-${g.id}`}>{t(`menu.${g.id}`)}</p>
+          <ul aria-labelledby={`menu-${g.id}`}>
+            {g.servicios.map((s) => <li><a href={`${inicio}#${s}`}>{t(`home.${s}.t`)}</a></li>)}
+          </ul>
+        </div>
+      ))
+    }
+    <div class="menu-ayuda">
+      <p class="menu-pregunta">{t('menu.ayuda.t')}</p>
+      <p>{t('menu.ayuda.d')}</p>
+      <a class="menu-boton" href={`${RUTAS.contacto[idioma]}?tema=cotizar`}>{t('pedir.cotizar')}</a>
+      <a class="menu-todos" href={`${inicio}#services`}>{t('menu.todos')}</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  import '../scripts/barra';
+</script>

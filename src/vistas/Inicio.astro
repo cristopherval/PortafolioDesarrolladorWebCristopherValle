@@ -1,0 +1,76 @@
+---
+import '../styles/global.css';
+import Barra from '../components/Barra.astro';
+import Contactar from '../components/Contactar.astro';
+import Pie from '../components/Pie.astro';
+import Apps from '../components/inicio/Apps.astro';
+import Clientes from '../components/inicio/Clientes.astro';
+import Productos from '../components/inicio/Productos.astro';
+import Proyectos from '../components/inicio/Proyectos.astro';
+import Servicios from '../components/inicio/Servicios.astro';
+import Video from '../components/inicio/Video.astro';
+import { MARCA, type Idioma } from '../config';
+import { traductor } from '../i18n';
+import Base from '../layouts/Base.astro';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const t = traductor(idioma);
+---
+
+<Base idioma={idioma} pagina="inicio" titulo={t('meta.title.home')} descripcion={t('meta.description.home')}>
+  <!-- El valle en 3D es decorativo: todo el contenido está en el HTML -->
+  <canvas id="valley" aria-hidden="true"></canvas>
+  <Video />
+  <Barra idioma={idioma} pagina="inicio" />
+
+  <main id="main">
+    <!-- Video de fondo: al bajar se disuelve y aparece el valle, solo líneas -->
+    <section class="hero" id="hero">
+      <div class="hero-inner">
+        <h1>{t('home.hero.title')}</h1>
+        <p class="hero-sub">{t('home.hero.sub')}</p>
+        <Contactar idioma={idioma} />
+        <button type="button" class="video-boton" id="videoToggle" hidden aria-pressed="false" aria-label={t('home.hero.pausa')}>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path class="when-playing" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z" /><path class="when-paused" d="M8 5v14l11-7z" /></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Fija en pantalla: el scroll junta "Development + Design" -->
+    <section class="craft" id="craft">
+      <div class="craft-pin">
+        <h2 class="craft-inner">
+          <span class="craft-lead">{t('home.craft.lead')}</span>
+          <span class="craft-dev">{t('home.craft.dev')}</span>
+          <span class="craft-plus">+</span>
+          <span class="craft-des">{t('home.craft.des')}</span>
+        </h2>
+      </div>
+    </section>
+
+    <Servicios idioma={idioma} />
+    <Productos idioma={idioma} />
+    <!-- Tramo de vuelo: aquí amanece -->
+    <div class="flight" aria-hidden="true"></div>
+    <Proyectos idioma={idioma} />
+    <Apps idioma={idioma} />
+    <Clientes idioma={idioma} />
+
+    <section class="closing" id="contact">
+      <h2>{t('home.close.title')}</h2>
+      <p>{t('home.close.sub')}</p>
+      <div class="closing-actions">
+        <Contactar idioma={idioma} oscuro />
+        <a href={`mailto:${MARCA.correo}`} class="text-link">{MARCA.correo}</a>
+      </div>
+    </section>
+  </main>
+  <Pie idioma={idioma} />
+</Base>
+
+<script>
+  import '../scripts/demo-obra';
+  import '../scripts/demo-perros';
+  import '../scripts/inicio';
+  import '../scripts/valle';
+</script>
