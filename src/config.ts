@@ -7,7 +7,7 @@ export const MARCA = {
   whatsapp: '50433644559',
   whatsappVisible: '+504 3364-4559',
   /** Código de Google Search Console (solo el valor de content). Vacío: no se agrega. */
-  verificacionGoogle: '' as string,
+  verificacionGoogle: 'i7_n-F1sWM-zF02r6ZV8Z2eDui9Isxp2FrAMU2A6OvY' as string,
   instagram: 'https://www.instagram.com/vale4_c',
 } as const;
 
