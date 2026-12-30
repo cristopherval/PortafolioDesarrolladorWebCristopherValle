@@ -16,6 +16,7 @@ interface Env {
   DESTINO: string;
   REMITENTE: string;
 }
+interface Contexto { waitUntil(p: Promise<unknown>): void }
 interface Mensaje { nombre: string; correo: string; telefono: string; mensaje: string; idioma: string }
 
 /** La copia de GitHub Pages también usa este formulario. */
@@ -33,7 +34,7 @@ function enviar(env: Env, m: Mensaje) {
   });
 }
 
-async function recibir(request: Request, env: Env): Promise<Response> {
+async function recibir(request: Request, env: Env, ctx: Contexto): Promise<Response> {
   const origen = request.headers.get('Origin') ?? '';
   const propio = origen === new URL(request.url).origin;
   if (!propio && !ORIGENES.includes(origen)) return new Response(null, { status: 403 });
@@ -72,24 +73,28 @@ async function recibir(request: Request, env: Env): Promise<Response> {
   } catch (e) {
     console.error('No se pudo guardar', e);
   }
+  if (id) {
+    // Ya está guardado: se contesta de una vez y el correo sale aunque cierren la página
+    ctx.waitUntil(enviar(env, m).then(() => marcar(env, id)).catch((e) => console.error('No se pudo enviar', e)));
+    return responder(200);
+  }
   try {
     await enviar(env, m);
-    if (id) await marcar(env, id).catch((e) => console.error('No se pudo marcar', e));
+    return responder(200);
   } catch (e) {
     console.error('No se pudo enviar', e);
-    if (!id) return responder(502); // ni guardado ni enviado: que la persona lo sepa
+    return responder(502); // ni guardado ni enviado: que la persona lo sepa
   }
-  return responder(200);
 }
 
 const marcar = (env: Env, id: number) => env.DB.prepare('UPDATE mensajes SET enviado = 1 WHERE id = ?').bind(id).run();
 
 export default {
-  fetch(request: Request, env: Env) {
-    return new URL(request.url).pathname === '/api/contacto' ? recibir(request, env) : env.ASSETS.fetch(request);
+  fetch(request: Request, env: Env, ctx: Contexto) {
+    return new URL(request.url).pathname === '/api/contacto' ? recibir(request, env, ctx) : env.ASSETS.fetch(request);
   },
   async scheduled(_: unknown, env: Env) {
-    const { results } = await env.DB.prepare('SELECT * FROM mensajes WHERE enviado = 0 ORDER BY id LIMIT 20').all<Mensaje & { id: number }>();
+    const { results } = await env.DB.prepare('SELECT * FROM mensajes WHERE enviado = 0 AND creado < datetime('now', '-5 minutes') ORDER BY id LIMIT 20').all<Mensaje & { id: number }>();
     for (const m of results) {
       try {
         await enviar(env, m);
