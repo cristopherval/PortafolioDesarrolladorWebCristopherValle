@@ -1,5 +1,6 @@
 # La CSP va en un <meta> dentro del layout (igual que en BarberHN).
 /*
+  Strict-Transport-Security: max-age=31536000
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

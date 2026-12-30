@@ -8,7 +8,7 @@
   "preview_urls": false,
   "routes": [{ "pattern": "valleylabs.fitcore-hn.com", "custom_domain": true }],
   "main": "worker/index.ts",
-  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] },
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": true },
   "d1_databases": [{ "binding": "DB", "database_name": "valley-labs-mensajes", "database_id": "5e52d548-478e-4130-bfdd-c1dd842599fc", "migrations_dir": "worker/migraciones" }],
   "send_email": [{ "name": "CORREO", "destination_address": "cristopherval04@gmail.com" }],
   "vars": { "DESTINO": "cristopherval04@gmail.com", "REMITENTE": "contacto@fitcore-hn.com" },

@@ -91,7 +91,13 @@ const marcar = (env: Env, id: number) => env.DB.prepare('UPDATE mensajes SET env
 
 export default {
   fetch(request: Request, env: Env, ctx: Contexto) {
-    return new URL(request.url).pathname === '/api/contacto' ? recibir(request, env, ctx) : env.ASSETS.fetch(request);
+    const url = new URL(request.url);
+    // Quien llega por http pasa a https: sin esto el navegador marca el sitio como no seguro
+    if (url.protocol === 'http:' && url.hostname !== 'localhost' && url.hostname !== '127.0.0.1') {
+      url.protocol = 'https:';
+      return Response.redirect(url.href, 301);
+    }
+    return url.pathname === '/api/contacto' ? recibir(request, env, ctx) : env.ASSETS.fetch(request);
   },
   async scheduled(_: unknown, env: Env) {
     const { results } = await env.DB.prepare("SELECT * FROM mensajes WHERE enviado = 0 AND creado < datetime('now', '-5 minutes') ORDER BY id LIMIT 20").all<Mensaje & { id: number }>();
