@@ -94,7 +94,7 @@ export default {
     return new URL(request.url).pathname === '/api/contacto' ? recibir(request, env, ctx) : env.ASSETS.fetch(request);
   },
   async scheduled(_: unknown, env: Env) {
-    const { results } = await env.DB.prepare('SELECT * FROM mensajes WHERE enviado = 0 AND creado < datetime('now', '-5 minutes') ORDER BY id LIMIT 20').all<Mensaje & { id: number }>();
+    const { results } = await env.DB.prepare("SELECT * FROM mensajes WHERE enviado = 0 AND creado < datetime('now', '-5 minutes') ORDER BY id LIMIT 20").all<Mensaje & { id: number }>();
     for (const m of results) {
       try {
         await enviar(env, m);
