@@ -26,6 +26,8 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
  * GitHub Pages también apunta ahí, para que Google no vea dos sitios iguales.
  */
 export const absoluta = (ruta: string) => new URL(ruta.slice(BASE.length) || '/', import.meta.env.SITE).href;
+/** Recibe el formulario (worker/index.ts). La copia de GitHub Pages lo llama en el dominio principal. */
+export const API_CONTACTO = BASE ? absoluta(`${BASE}/api/contacto`) : '/api/contacto';
 /** Ruta de un archivo de public/. */
 export const publico = (archivo: string) => `${BASE}/${archivo}`;
 

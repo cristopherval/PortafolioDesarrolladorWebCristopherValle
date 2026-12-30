@@ -30,15 +30,15 @@ const NEGOCIO = {
   sameAs: [MARCA.instagram],
 };
 
-// FormSubmit recibe el formulario de contacto; todo lo demás sale de este sitio.
+// Todo sale de este sitio. La copia de GitHub Pages manda el formulario al dominio principal.
 const CSP = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self' data:",
-  `connect-src 'self' https://formsubmit.co${import.meta.env.DEV ? ' ws:' : ''}`,
-  "form-action 'self' https://formsubmit.co",
+  `connect-src 'self' ${import.meta.env.SITE}${import.meta.env.DEV ? ' ws:' : ''}`,
+  "form-action 'self'",
   "base-uri 'self'",
   "object-src 'none'",
 ].join('; ');

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode, type SubmitEvent } from 'react';
-import { MARCA } from '../config';
+import { API_CONTACTO, MARCA } from '../config';
 
 type Campo = 'nombre' | 'correo' | 'mensaje';
 type Texto =
@@ -11,13 +11,6 @@ interface Props {
   /** Primera frase del mensaje según el ?tema= del botón que trajo a la persona. */
   inicios: Record<string, string>;
 }
-
-/*
-  El sitio es estático: FormSubmit recibe el envío y lo reenvía a MARCA.correo.
-  La PRIMERA vez que se envía desde el dominio publicado manda un correo de
-  activación; hasta confirmarlo no llega ningún mensaje.
-*/
-const DESTINO = `https://formsubmit.co/ajax/${MARCA.correo}`;
 
 const CAMPO =
   'block w-full rounded-md border-2 bg-white px-4 py-3.5 text-tinta placeholder:text-[#5d6f92] outline-none focus:border-azul focus:ring-3 focus:ring-azul/25';
@@ -56,13 +49,13 @@ export default function FormularioContacto({ textos: x, inicios }: Props) {
     const datos = validar(form, true);
     if (!datos) return;
     setEstado('enviando');
-    datos.set('_subject', `Nuevo contacto desde ${MARCA.nombre}`);
-    datos.set('_replyto', String(datos.get('correo')));
     try {
-      const r = await fetch(DESTINO, { method: 'POST', headers: { Accept: 'application/json' }, body: datos });
-      const j = (await r.json()) as { success?: string | boolean; message?: string };
-      // FormSubmit puede contestar 200 con success "false"
-      if (String(j.success) !== 'true') throw new Error(j.message);
+      const r = await fetch(API_CONTACTO, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...Object.fromEntries(datos), idioma: document.documentElement.lang }),
+      });
+      if (!r.ok) throw new Error(String(r.status));
       form.reset();
       setEstado('ok');
     } catch (err) {

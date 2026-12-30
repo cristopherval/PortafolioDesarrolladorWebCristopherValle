@@ -39,7 +39,9 @@ El portafolio conserva su diseño original y usa su propio CSS (`src/styles/port
 
 ## Formulario de contacto
 
-Envía a cristopherval04@gmail.com por medio de FormSubmit. **La primera vez que se envía desde el dominio publicado, FormSubmit manda un correo de activación: hasta confirmarlo no llega ningún mensaje.**
+Lo recibe `worker/index.ts` en Cloudflare: guarda el mensaje en la base `valley-labs-mensajes` y lo manda a cristopherval04@gmail.com. Al responder ese correo se le contesta a la persona. Si el correo falla, se reintenta cada hora.
+
+Para ver los mensajes guardados: `npx wrangler d1 execute valley-labs-mensajes --remote --command "SELECT * FROM mensajes ORDER BY id DESC LIMIT 20"`.
 
 ## Publicar
 
