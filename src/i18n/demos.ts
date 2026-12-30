@@ -22,18 +22,15 @@ const en = {
     visitas: 'Website visits', llamadas: 'Calls', solicitudes: 'Quote requests', ultimos: 'Last 28 days', origen: 'Where they come from', google: 'Google search', directo: 'Direct', facebook: 'Facebook',
     ajustes: 'Light or dark theme', app: 'Sample contractor app',
   },
-  perros: {
-    marca: 'Your grooming shop', registro: 'Register your dog', paso: 'Step {n} of 6', siguiente: 'Next', atras: 'Back', saltar: 'Skip', enviar: 'Send',
-    qNombre: 'What’s your dog’s name?', phNombre: 'e.g. Max', eNombre: 'Please type your dog’s name',
-    qDueno: 'Owner’s name', nombre: 'First name', apellido: 'Last name', eDueno: 'Please type your first name',
-    qTelefono: 'What’s your phone number?', sTelefono: 'We’ll let you know when {perro} is ready.', eTelefono: 'Type all 10 digits, or skip',
-    qRaza: 'What breed is {perro}?', sRaza: 'Search for it, or type it if it is not on the list.', phRaza: 'Search breed…', agregar: 'Add “{raza}”',
-    qDetalles: 'Tell us about {perro}', color: 'Color', colores: ['White', 'Black', 'Brown', 'Golden'], sexo: 'Sex', macho: 'Male', hembra: 'Female',
-    qCorte: 'How would you like {perro}’s cut?', sCorte: 'Optional. In your own words.', phCorte: 'e.g. Short body, round face',
-    listo: '{perro} is registered!', listoSub: 'Now see what the shop sees.', ver: 'Open the shop’s view',
-    nuevos: 'New dogs', hoy: 'Today', revisar: 'New dog to review', sinDato: 'Not given', dueno: 'Owner', telefono: 'Phone', raza: 'Breed', corte: 'Cut', aprobar: 'Approve and book', rechazar: 'Discard',
-    nada: 'No new dogs to review.', citas: 'Today’s appointments', servicio: 'Full service', bano: 'Bath and nails', vacunas: 'Vaccines up to date', vence: 'Rabies due in 5 days', falta: 'Vaccines not on file',
-    perrosHoy: 'Dogs', ingresos: 'Income', porVencer: 'Due soon', otra: 'Register another dog', aprobado: '{perro} is on today’s schedule', app: 'Sample grooming app',
+  billete: {
+    marca: 'Billete HN', hola: 'Hi, Daniela', ingreso: 'Income', gasto: 'Expense', balance: 'Balance this month', ingresos: 'Income', gastos: 'Expenses',
+    presupuesto: 'Monthly budget', totalMes: 'Month total', de: '{a} of {b}', porDia: 'You can spend {x} a day', pasado: 'You are {x} over budget',
+    inicio: 'Home', movs: 'Activity', nuevoGasto: 'New expense', nuevoIngreso: 'New income', monto: 'Amount', categoria: 'Category', nota: 'Note (optional)', notaEj: 'e.g. Groceries',
+    guardar: 'Save', cancelar: 'Cancel', eMonto: 'Type an amount greater than zero', guardadoGasto: 'Expense saved', guardadoIngreso: 'Income saved', borrar: 'Delete', borrado: 'Deleted',
+    vacio: 'No activity yet. Add an income or an expense.',
+    cats: { comida: 'Food', transporte: 'Transport', casa: 'Home', ocio: 'Fun', salario: 'Salary', extra: 'Extra income' },
+    notas: ['Paycheck', 'Weekend job', 'Rent', 'Groceries', 'Gas', 'Lunch out', 'Movies'],
+    moneda: '$', factor: 1, app: 'Billete HN, a personal finance app',
   },
 };
 type Textos = typeof en;
@@ -59,21 +56,18 @@ const es: Textos = {
     visitas: 'Visitas al sitio', llamadas: 'Llamadas', solicitudes: 'Solicitudes', ultimos: 'Últimos 28 días', origen: 'De dónde llegan', google: 'Búsqueda de Google', directo: 'Directo', facebook: 'Facebook',
     ajustes: 'Tema claro u oscuro', app: 'App de ejemplo para contratistas',
   },
-  perros: {
-    marca: 'Tu peluquería canina', registro: 'Registra a tu perro', paso: 'Paso {n} de 6', siguiente: 'Siguiente', atras: 'Atrás', saltar: 'Saltar', enviar: 'Enviar',
-    qNombre: '¿Cómo se llama tu perro?', phNombre: 'Ej. Max', eNombre: 'Escribe el nombre de tu perro',
-    qDueno: 'Nombre del dueño', nombre: 'Nombre', apellido: 'Apellido', eDueno: 'Escribe tu nombre',
-    qTelefono: '¿Cuál es tu teléfono?', sTelefono: 'Te avisamos cuando {perro} esté listo.', eTelefono: 'Escribe los 10 dígitos o salta este paso',
-    qRaza: '¿De qué raza es {perro}?', sRaza: 'Búscala, o escríbela si no está en la lista.', phRaza: 'Buscar raza…', agregar: 'Agregar “{raza}”',
-    qDetalles: 'Cuéntanos de {perro}', color: 'Color', colores: ['Blanco', 'Negro', 'Café', 'Dorado'], sexo: 'Sexo', macho: 'Macho', hembra: 'Hembra',
-    qCorte: '¿Cómo quieres el corte de {perro}?', sCorte: 'Opcional. Con tus palabras.', phCorte: 'Ej. Cuerpo corto, cara redonda',
-    listo: '¡{perro} quedó registrado!', listoSub: 'Ahora mira lo que ve el negocio.', ver: 'Abrir la vista del negocio',
-    nuevos: 'Perros nuevos', hoy: 'Hoy', revisar: 'Perro nuevo por revisar', sinDato: 'Sin dato', dueno: 'Dueño', telefono: 'Teléfono', raza: 'Raza', corte: 'Corte', aprobar: 'Aprobar y dar cita', rechazar: 'Descartar',
-    nada: 'No hay perros nuevos por revisar.', citas: 'Citas de hoy', servicio: 'Servicio completo', bano: 'Baño y uñas', vacunas: 'Vacunas al día', vence: 'Rabia vence en 5 días', falta: 'Faltan sus vacunas',
-    perrosHoy: 'Perros', ingresos: 'Ingresos', porVencer: 'Por vencer', otra: 'Registrar otro perro', aprobado: '{perro} ya está en la agenda de hoy', app: 'App de ejemplo para peluquerías caninas',
+  billete: {
+    marca: 'Billete HN', hola: 'Hola, Daniela', ingreso: 'Ingreso', gasto: 'Gasto', balance: 'Balance del mes', ingresos: 'Ingresos', gastos: 'Gastos',
+    presupuesto: 'Presupuesto del mes', totalMes: 'Total del mes', de: '{a} de {b}', porDia: 'Podés gastar {x} por día', pasado: 'Te pasaste {x} del presupuesto',
+    inicio: 'Inicio', movs: 'Movimientos', nuevoGasto: 'Nuevo gasto', nuevoIngreso: 'Nuevo ingreso', monto: 'Monto', categoria: 'Categoría', nota: 'Nota (opcional)', notaEj: 'Ej. Supermercado',
+    guardar: 'Guardar', cancelar: 'Cancelar', eMonto: 'Escribí un monto mayor que cero', guardadoGasto: 'Gasto guardado', guardadoIngreso: 'Ingreso guardado', borrar: 'Borrar', borrado: 'Movimiento borrado',
+    vacio: 'Todavía no hay movimientos. Agregá un ingreso o un gasto.',
+    cats: { comida: 'Comida', transporte: 'Transporte', casa: 'Casa', ocio: 'Diversión', salario: 'Salario', extra: 'Ingreso extra' },
+    notas: ['Sueldo del mes', 'Trabajo de fin de semana', 'Alquiler', 'Supermercado', 'Gasolina', 'Almuerzo', 'Cine'],
+    moneda: 'L\u00a0', factor: 10, app: 'Billete HN, una app de finanzas personales',
   },
 };
 
 export type TextosObra = Textos['obra'];
-export type TextosPerros = Textos['perros'];
+export type TextosBillete = Textos['billete'];
 export const DEMOS: Record<Idioma, Textos> = { en, es };

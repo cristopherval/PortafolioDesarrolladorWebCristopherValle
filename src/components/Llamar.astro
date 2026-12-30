@@ -1,0 +1,43 @@
+---
+import '../styles/llamar.css';
+import IconoWhatsapp from './IconoWhatsapp.astro';
+import { MARCA, type Idioma } from '../config';
+import { traductor } from '../i18n';
+/** Botón fijo en todas las páginas: abre llamar, WhatsApp y SMS. */
+interface Props { idioma: Idioma }
+const t = traductor(Astro.props.idioma);
+// "?&body=" lo entienden iPhone y Android
+const sms = `sms:${MARCA.telefono}?&body=${encodeURIComponent(t('wa.label'))}`;
+---
+
+<div class="llamar" id="llamar">
+  <button type="button" class="llamar-boton" aria-expanded="false" aria-controls="llamar-opciones" aria-label={t('llamar.boton')}>
+    <svg class="abre" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.25 11.400 11.400 0 0 0 3.600.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1 11.400 11.400 0 0 0 .57 3.600 1 1 0 0 1-.25 1z" /></svg>
+    <svg class="cierra" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+    <span>{t('llamar.boton')}</span>
+  </button>
+  <ul class="llamar-opciones" id="llamar-opciones" hidden>
+    <li>
+      <a href={`tel:${MARCA.telefono}`}>
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6.600 10.800a15.100 15.100 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.25 11.400 11.400 0 0 0 3.600.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1 11.400 11.400 0 0 0 .57 3.600 1 1 0 0 1-.25 1z" /></svg>
+        <span><b>{t('llamar.llamar')}</b>{MARCA.telefonoVisible}</span>
+      </a>
+    </li>
+    <li>
+      <a href={t('wa.href')} target="_blank" rel="noopener">
+        <IconoWhatsapp lado={24} />
+        <span><b>WhatsApp</b>{MARCA.whatsappVisible}</span>
+      </a>
+    </li>
+    <li>
+      <a href={sms}>
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 6.500v2.200h2.200V9.500zm3.900 0v2.200h2.200V9.500zm3.900 0v2.200H17V9.500z" /></svg>
+        <span><b>{t('llamar.sms')}</b>{MARCA.telefonoVisible}</span>
+      </a>
+    </li>
+  </ul>
+</div>
+
+<script>
+  import '../scripts/llamar';
+</script>

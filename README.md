@@ -61,4 +61,4 @@ Reemplazar `valleylabs.fitcore-hn.com` en `astro.config.mjs`, `wrangler.jsonc` y
 
 ## Video de la portada
 
-`src/assets/hero/`: versión ancha y versión vertical para teléfonos, sin audio, en bucle de 16 segundos, más una imagen fija de cada una. Para cambiarlo, reemplaza los cuatro archivos con los mismos nombres. Los clips son de [Mixkit](https://mixkit.co) (Stock Video Free License): 918, 1728, 42644, 42664 y 42666.
+`src/assets/hero/`: versión ancha y versión vertical para teléfonos, sin audio, en bucle de 16 segundos, más una imagen fija de cada una. Para cambiarlo, reemplaza los cuatro archivos con los mismos nombres. Los clips son de [Mixkit](https://mixkit.co) (Stock Video Free License): 1728, 4809, 42644, 42664 y 42666.

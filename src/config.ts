@@ -3,6 +3,9 @@ export const MARCA = {
   nombre: 'Valley Labs',
   persona: 'Cristopher Valle',
   correo: 'cristopherval04@gmail.com',
+  /** Para llamadas y SMS, con + y código de país. */
+  telefono: '+50433644559',
+  telefonoVisible: '+504 3364-4559',
   /** Solo dígitos, con código de país. */
   whatsapp: '50433644559',
   whatsappVisible: '+504 3364-4559',
@@ -14,7 +17,7 @@ export const MARCA = {
 export type Idioma = 'en' | 'es';
 export type Pagina = 'inicio' | 'portafolio' | 'contacto';
 /** Sección desde la que se pide contacto (?tema= en el formulario). */
-export const TEMAS = ['cotizar', 'software', 'sitio', 'obra', 'citas'] as const;
+export const TEMAS = ['cotizar', 'software', 'sitio', 'obra', 'app'] as const;
 export type Tema = (typeof TEMAS)[number];
 
 export const LOCALES: Record<Idioma, string> = { en: 'en_US', es: 'es_HN' };

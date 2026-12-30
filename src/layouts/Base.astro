@@ -1,5 +1,6 @@
 ---
 import '@fontsource-variable/plus-jakarta-sans';
+import Llamar from '../components/Llamar.astro';
 import { absoluta, LOCALES, MARCA, publico, RUTAS, type Idioma, type Pagina } from '../config';
 
 interface Props {
@@ -23,7 +24,7 @@ const NEGOCIO = {
   logo: absoluta(publico('icono-512.png')),
   image: absoluta(publico('compartir.jpg')),
   email: MARCA.correo,
-  telephone: `+${MARCA.whatsapp}`,
+  telephone: MARCA.telefono,
   founder: { '@type': 'Person', name: MARCA.persona },
   areaServed: 'Worldwide',
   knowsLanguage: ['en', 'es'],
@@ -81,5 +82,6 @@ const CSP = [
   </head>
   <body>
     <slot />
+    <Llamar idioma={idioma} />
   </body>
 </html>

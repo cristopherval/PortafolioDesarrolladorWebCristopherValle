@@ -48,8 +48,10 @@ function actualizar() {
   // Productos: los dos teléfonos se cruzan al bajar
   const r = telefonos.getBoundingClientRect();
   const medio = reducir.matches ? 0 : limitar((r.top + r.height / 2 - vh / 2) / vh, -1, 1);
-  telefonos.style.setProperty('--back', `${(medio * -50).toFixed(1)}px`);
-  telefonos.style.setProperty('--front', `${(medio * 70).toFixed(1)}px`);
+  // En el teléfono son pequeños: se mueven menos
+  const paso = movil ? 0.3 : 1;
+  telefonos.style.setProperty('--back', `${(medio * -50 * paso).toFixed(1)}px`);
+  telefonos.style.setProperty('--front', `${(medio * 70 * paso).toFixed(1)}px`);
 }
 
 function pedir() {

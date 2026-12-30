@@ -423,86 +423,6 @@ p  { margin: 0 0 16px; }
 .footer-bottom a:hover { color: var(--accent-text); }
 
 /* ---------------------------------------------------------
-   Botón flotante de WhatsApp
-   Verde oficial de WhatsApp a proposito: es el color con el que
-   la gente reconoce el boton al instante, aunque el acento del
-   sitio sea azul.
-   --------------------------------------------------------- */
-
-.whatsapp-fab {
-  --wa: #25d366;
-  z-index: 40;
-  position: fixed;
-  right: 24px;
-  bottom: 24px;
-  display: flex;
-  align-items: center;
-  gap: 0;
-  height: 60px;
-  padding: 0;
-  border-radius: 999px;
-  background-color: var(--wa);
-  color: #fff;
-  text-decoration: none;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, .45);
-  transition: transform .25s cubic-bezier(.22,.61,.36,1), box-shadow .25s ease;
-}
-.whatsapp-fab:hover { box-shadow: 0 10px 30px rgba(37, 211, 102, .45); }
-.whatsapp-fab:active { transform: scale(.96); }
-
-.whatsapp-fab-icon {
-  flex: none;
-  width: 60px;
-  height: 60px;
-  display: grid;
-  place-items: center;
-}
-
-/* La etiqueta se despliega en hover/focus: ancho 0 -> ancho real */
-.whatsapp-fab-label {
-  max-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -.03em;
-  opacity: 0;
-  transition: max-width .35s cubic-bezier(.22,.61,.36,1),
-              opacity .25s ease,
-              padding-left .35s cubic-bezier(.22,.61,.36,1);
-}
-.whatsapp-fab:hover .whatsapp-fab-label,
-.whatsapp-fab:focus-visible .whatsapp-fab-label {
-  max-width: 260px;
-  padding-left: 22px;
-  opacity: 1;
-}
-
-/* Pulso suave para que se note sin ser invasivo */
-.whatsapp-fab::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background-color: var(--wa);
-  animation: wa-pulse 2.6s ease-out infinite;
-  z-index: -1;
-}
-@keyframes wa-pulse {
-  0%       { transform: scale(1);   opacity: .55; }
-  70%,100% { transform: scale(1.5); opacity: 0; }
-}
-.whatsapp-fab:hover::before { animation-play-state: paused; opacity: 0; }
-
-@media (max-width: 575px) {
-  .whatsapp-fab { right: 16px; bottom: 16px; height: 54px; }
-  .whatsapp-fab-icon { width: 54px; height: 54px; }
-  .whatsapp-fab-icon svg { width: 26px; height: 26px; }
-  /* en tactil no hay hover, la etiqueta nunca se abre: se deja solo el icono */
-  .whatsapp-fab-label { display: none; }
-}
-
-/* ---------------------------------------------------------
    Animaciones de entrada al hacer scroll
    --------------------------------------------------------- */
 
@@ -585,3 +505,6 @@ p  { margin: 0 0 16px; }
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Sitio para el botón fijo de contacto */
+@media (max-width: 767px) { .footer-bottom { padding-right: 84px; } }

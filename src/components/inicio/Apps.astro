@@ -1,28 +1,18 @@
 ---
 import '../../styles/demos.css';
-import type { ImageMetadata } from 'astro';
-import { getImage } from 'astro:assets';
-import corte from '../../assets/demos/corte.jpg';
-import detalles from '../../assets/demos/detalles.jpg';
-import dueno from '../../assets/demos/dueno.jpg';
-import nombre from '../../assets/demos/nombre.jpg';
-import raza from '../../assets/demos/raza.jpg';
 import Contactar from '../Contactar.astro';
 import type { Idioma } from '../../config';
 import { traductor } from '../../i18n';
 import { DEMOS } from '../../i18n/demos';
 import { nuevoEstado, vistaCalc } from '../../scripts/demo-obra-vistas';
-import { encabezado, nuevoPerro, vistaPaso, type Fotos } from '../../scripts/demo-perros-vistas';
+import { movimientos, vistaInicio } from '../../scripts/demo-billete-vistas';
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 const t = traductor(idioma);
 const o = DEMOS[idioma].obra;
-const p = DEMOS[idioma].perros;
+const b = DEMOS[idioma].billete;
 
-// Mismo nivel que las apps de clientes, sin su marca, sus datos ni sus precios.
-// Fotos: CC0 (rawpixel, por Openverse).
-const url = async (src: ImageMetadata) => (await getImage({ src, width: 640, format: 'webp' })).src;
-const fotos: Fotos = { nombre: await url(nombre), dueno: await url(dueno), raza: await url(raza), detalles: await url(detalles), corte: await url(corte) };
+// La de concreto va sin la marca, los datos ni los precios del cliente. Billete HN es un producto propio.
 const json = (v: unknown) => JSON.stringify(v).replace(/</g, '\\u003c');
 const menu = [
   { ver: 'calc', texto: o.calc, d: 'M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1 3v4h10V5zm0 7v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2zm-8 4v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2z' },
@@ -38,9 +28,9 @@ const menu = [
   <div class="apps-list">
     <article class="app app-obra">
       <div class="app-screen">
-        <div class="tel obra" id="demoObra" role="group" aria-label={o.app}>
+        <div class="tel obra claro" id="demoObra" role="group" aria-label={o.app}>
           <header class="o-bar">
-            <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff" /><circle cx="20" cy="20" r="16.5" fill="#ffb52e" /><path d="M9 24l11-5.5 11 5.5-11 5.500z" fill="#fff" /><path d="M9 24v3l11 5.500V29.500zM31 24v3l-11 5.500V29.500z" fill="#cfd4dd" /><path d="M14 9l9 2-2 7h-6z" fill="#fff" /><path d="M16 18h4l1.5 5h-6z" fill="#111" /></svg>
+            <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#16161a" /><path d="M20 8l11 5.500-11 5.500-11-5.500z" fill="#ffb52e" /><path d="M9 17.500l11 5.500 11-5.500v4L20 27 9 21.500z" fill="#fff" /><path d="M9 25.500l11 5.500 11-5.500v3L20 34 9 28.500z" fill="#ffb52e" /></svg>
             <p><b>{o.marca}</b><span>{o.giro}</span></p>
             <button type="button" data-tema aria-label={o.ajustes}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 0 18zm0-2a11 11 0 1 1 0 22 11 11 0 0 1 0-22z" /></svg></button>
           </header>
@@ -55,20 +45,23 @@ const menu = [
       <div class="app-body"><h3>{t('home.a1.t')}</h3><p>{t('home.a1.d')}</p><Contactar idioma={idioma} tema="obra" oscuro /></div>
     </article>
 
-    <article class="app app-perros">
+    <article class="app app-billete">
       <div class="app-screen">
-        <form class="tel perros" id="demoPerros" autocomplete="off" novalidate aria-label={p.app}>
-          <header class="p-bar">
-            <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#2ba0c4" /><circle cx="20" cy="20" r="15.5" fill="#ef5f9a" /><g fill="#fff"><ellipse cx="20" cy="24.5" rx="5.8" ry="4.8" /><ellipse cx="12.5" cy="18.5" rx="2.3" ry="3.1" /><ellipse cx="17.2" cy="14.5" rx="2.4" ry="3.3" /><ellipse cx="22.8" cy="14.5" rx="2.4" ry="3.3" /><ellipse cx="27.5" cy="18.5" rx="2.3" ry="3.1" /></g></svg>
-            <b data-marca>{p.marca}</b>
-            <div class="p-idioma">{(['en', 'es'] as const).map((l) => <button type="button" data-idioma={l} aria-pressed={l === idioma ? 'true' : 'false'}>{l.toUpperCase()}</button>)}</div>
+        <div class="tel billete" id="demoBillete" role="group" aria-label={b.app}>
+          <header class="b-bar">
+            <p>{b.marca}<b>{b.hola}</b></p>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.500 20a7.500 7.500 0 0 1 15 0" /></svg>
           </header>
-          <div data-cabeza set:html={encabezado(p, 0)} />
-          <div class="p-zona" data-zona set:html={vistaPaso(p, 0, nuevoPerro(), fotos)} />
-          <script is:inline type="application/json" set:html={json({ textos: { en: DEMOS.en.perros, es: DEMOS.es.perros }, fotos })} />
-        </form>
+          <div class="b-pantalla" tabindex="0" role="region" aria-label={b.app} set:html={vistaInicio(b, movimientos(b), idioma)} />
+          <p class="o-aviso" role="status"></p>
+          <nav aria-label={b.app}>
+            <button type="button" data-ver="inicio" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" /></svg>{b.inicio}</button>
+            <button type="button" data-ver="movs"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 5h16v2.500H4zm0 5.750h16v2.500H4zm0 5.750h16V19H4z" /></svg>{b.movs}</button>
+          </nav>
+          <script is:inline type="application/json" set:html={json(b)} />
+        </div>
       </div>
-      <div class="app-body"><h3>{t('home.a2.t')}</h3><p>{t('home.a2.d')}</p><Contactar idioma={idioma} tema="citas" oscuro /></div>
+      <div class="app-body"><h3>{t('home.a2.t')}</h3><p>{t('home.a2.d')}</p><Contactar idioma={idioma} tema="app" oscuro /></div>
     </article>
   </div>
 </section>
